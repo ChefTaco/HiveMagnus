@@ -98,9 +98,9 @@ The footer links [GitHub / ChefTaco](https://github.com/ChefTaco) and [npm / hiv
 
 Three public projects sit beside the suite and are not installed by Hive:
 
-- [HiveCommon](https://github.com/ChefTaco/HiveCommon) (`@hivemagnus/hive-common` 0.11.1): the shared server kit the suite products use for Oathweave token verification, the error envelope, health, request context, client addresses and rate limits, service tokens, server-sent event streams, the Hive Registry client, logging and HiveEvents.
-- [canvas-word](https://github.com/ChefTaco/canvas-word): a canvas-based Word document engine for the browser (`@hivemagnus/canvas-word-engine` 2.0.0) and a headless DOCX codec (`@hivemagnus/canvas-word-codec` 1.2.0), maintained MIT forks of canvas-editor projects.
-- [Proser](https://github.com/HiveMagnus/proser) (release 1.2.1): a self-hosted writing studio for long-form fiction, installed with its own Docker Compose files. Writers with an Oathweave account sign in through Oathweave in the browser, with passkeys and MFA at Oathweave; 1.2.1 retired its Oathweave password relay.
+- [HiveCommon](https://github.com/ChefTaco/HiveCommon) (`@hivemagnus/hive-common` 0.12.0): the shared server kit the suite products use for Oathweave token verification, the error envelope, health, request context, client addresses and rate limits, service tokens, server-sent event streams, the Hive Registry client, logging and HiveEvents.
+- [canvas-word](https://github.com/ChefTaco/canvas-word): a canvas-based Word document engine for the browser (`@hivemagnus/canvas-word-engine` 2.0.0) and a headless DOCX codec (`@hivemagnus/canvas-word-codec` 1.3.0), maintained MIT forks of canvas-editor projects.
+- [Proser](https://github.com/HiveMagnus/proser) (release 1.3.0): a self-hosted writing studio for long-form fiction, installed with its own Docker Compose files. Writers with an Oathweave account sign in through Oathweave in the browser, with passkeys and MFA at Oathweave; 1.2.1 retired its Oathweave password relay, and 1.3.0 serves its audit log as HiveAuditRecord v1 for Cindertrace's collector.
 
 ## Limits and licensing
 
