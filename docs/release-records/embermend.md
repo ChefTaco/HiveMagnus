@@ -45,3 +45,27 @@ Its [README](https://github.com/ChefTaco/Embermend/blob/v0.3.4/README.md) still
 asks for Magnus 2.5.0 or newer with its explicit Embermend bridge, and the
 protocol stays 1. Neither adds a migration. The acceptance record below was not
 reviewed again for this update.
+
+Release update, 2026-11-27: signed Hive `v3.15.1`, commit
+`ac79185031440e1b76f5c62d4c8d0f83f19b98b7`, pins Embermend 0.6.1 (API and
+worker), tag [`v0.6.1`](https://github.com/ChefTaco/Embermend/releases/tag/v0.6.1),
+commit `22dd9816aa8450b0ab0d254e19b9b99a43460f37`, with Magnus 3.4.1,
+Oathweave 2.7.0 and HiveXUI 0.14.0, as signed Hive `v3.15.0`, commit
+`4055623fc57b804a27237e5e493bd2985dcd3cd6`, first did with Oathweave 2.6.0 and
+HiveXUI 0.13.0 (Hive 3.12.9 to 3.14.3 pinned 0.3.4). Per its
+[changelog](https://github.com/ChefTaco/Embermend/blob/v0.6.1/CHANGELOG.md),
+0.4.0 checks stored work against the current grants, 0.5.0 adds the
+`list_paging` migration, the hot-reloaded grants file, cursor paging, the 503
+for identity-provider outages and the readiness health check, 0.6.0 adds opt-in
+Oathweave role authority with no migration, and 0.6.1 changes only npm
+publication, so its Ardent plugin, contracts and integrations packages are the
+first on npm (checked with `npm view`). The upgrade text above also follows
+Hive's [UPGRADING](https://github.com/ChefTaco/hive/blob/v3.15.1/UPGRADING.md#suite-3150-product-security-round).
+Its [README](https://github.com/ChefTaco/Embermend/blob/v0.6.1/README.md)
+still asks for Magnus 2.5.0 or newer with its explicit Embermend bridge, the
+release's compatibility record and contracts keep protocol 1, and Magnus
+`v3.4.1` still serves Embermend protocol 1. The
+[acceptance ledger](https://github.com/ChefTaco/Embermend/blob/v0.6.1/docs/ACCEPTANCE.md)
+is unchanged at that tag since the documentation commit above and was not
+reviewed again; production access stays scoped assessment with mutation
+policies disabled. No installation command was run for this update.
