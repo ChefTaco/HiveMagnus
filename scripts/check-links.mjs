@@ -51,14 +51,15 @@ for (const path of walk("")) {
     for (const match of text.matchAll(/\s(?:href|src)="([^"]+)"/g)) add(match[1], `${path}:${text.slice(0, match.index).split("\n").length}`);
   }
 }
-// Homepage content is rendered by src/main.ts; check its literal URLs (not template expressions).
-const main = readFileSync(join(root, "src", "main.ts"), "utf8");
-main.split("\n").forEach((line, index) => {
-  for (const match of line.matchAll(/https?:\/\/[^\s"'`<>)\\${}]+/g)) {
-    if (line[match.index + match[0].length] === "$") continue;
-    add(match[0].replace(/[.,;:]+$/, ""), `src/main.ts:${index + 1}`);
-  }
-});
+// Homepage content is rendered by the modules in src/; check their literal URLs (not template expressions).
+for (const name of readdirSync(join(root, "src")).filter(name => name.endsWith(".ts") && !name.endsWith(".d.ts")).sort()) {
+  readFileSync(join(root, "src", name), "utf8").split("\n").forEach((line, index) => {
+    for (const match of line.matchAll(/https?:\/\/[^\s"'`<>)\\${}]+/g)) {
+      if (line[match.index + match[0].length] === "$") continue;
+      add(match[0].replace(/[.,;:]+$/, ""), `src/${name}:${index + 1}`);
+    }
+  });
+}
 
 async function request(url, { method = "GET", headers = {}, attempts = 4 } = {}) {
   let lastError;
