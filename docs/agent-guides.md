@@ -482,3 +482,7 @@ The one-line install is new: `public/install.sh`, served at `https://hivemagnus.
 
 Lucent's repository gained AGENTS.md, CONTRIBUTING.md, SECURITY.md and a code of conduct (commit `a359598b8d8d4e80fe59969507799446e35c2b47` on `main`), so every product repository now has them. `llms.txt` lists Lucent's AGENTS.md, and the homepage and the overview say each repository carries one. The heading of the homepage's why section changed from "A demo needs a prompt. An agent you rely on needs a stack." to "What an agent needs once you depend on it.", because the first line did not say what it meant without the second.
 
+
+### Hive 3.21.0 and Lucent 0.3.0, 2026-12-01
+
+Reviewed [Hive 3.21.0](https://github.com/ChefTaco/hive/releases/tag/v3.21.0), tag `v3.21.0`, commit `b214af14a24f3d619c56d5def8086609973950e5`, and regenerated the history from 66 signature-verified suite manifests. Updated the Hive, Magnus, Ardent, Lucent and HiveXUI guides from their tagged changelogs and the suite upgrade notes. The four product security rebuilds and the ingress update follow the owning changelogs and the signed pins. This release adds no data migration boundary.
