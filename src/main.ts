@@ -89,7 +89,7 @@ app.innerHTML = `
       <h1 id="hero-title">The open source stack for agents <em>you run yourself.</em></h1>
       <p class="hero-lede">Hive:Magnus is ${projectOrder.length === 14 ? "fourteen" : projectOrder.length} independent projects that give AI agents a runtime, a fleet, one model endpoint, memory, skills, identity, security and chat, on your own Linux hosts with your own models. Install the whole stack with one command, or take a single piece.</p>
       <div class="hero-install">${commandBox("Install command")}
-        <p class="hero-install-note">Ubuntu or Debian, on amd64 or arm64. It opens guided setup, which asks before it installs anything.<span class="hero-install-links"><a href="#install">What the script does</a> · <a href="/install.sh">Read it first</a> · <a href="#paths">Use one piece instead</a></span></p>
+        <p class="hero-install-note">Ubuntu or Debian on amd64 or 64-bit ARM (arm64), including compatible Raspberry Pi models. Guided setup asks before it installs anything.<span class="hero-install-links"><a href="#install">What the script does</a> · <a href="/install.sh">Read it first</a> · <a href="#paths">Use one piece instead</a></span></p>
       </div>
       <figure class="hero-shot"><div class="capture-window">${windowBar("HiveXUI / Magnus")}<img src="/captures/fleet-overview.webp" alt="HiveXUI fleet overview with synthetic hosts, health gauges and recent commands" width="2880" height="1800" fetchpriority="high" /></div><figcaption>One browser UI for fleet, identity, models, memory, skills, security and chat. <span>Real HiveXUI capture · synthetic data</span></figcaption></figure>
     </div></section>
