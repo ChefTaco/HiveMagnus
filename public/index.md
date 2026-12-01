@@ -117,7 +117,7 @@ This is a static project documentation site, with no required account or backend
 
 ChatterMost is independently developed and Mattermost-compatible. Mobile background push delivery, calls and upstream server plugins/marketplace are not implemented. Native Mattermost sessions remain available. Mattermost, Inc. does not affiliate with, endorse, or sponsor ChatterMost.
 
-Lucent 0.2 is young: its acceptance ledger separates what has run live from what has fixture coverage only, and it starts off on every agent.
+Lucent 0.3 is young: its acceptance ledger separates what has run live from what has fixture coverage only, and it starts off on every agent.
 
 Embermend is optional in compatible signed Hive releases and requires Magnus. Begin with explicitly scoped assessment; production mutation policies remain disabled until authorized. Its acceptance ledger records bounded reference workflows, failure recovery and coverage limits.
 

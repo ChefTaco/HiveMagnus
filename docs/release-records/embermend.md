@@ -69,3 +69,29 @@ release's compatibility record and contracts keep protocol 1, and Magnus
 is unchanged at that tag since the documentation commit above and was not
 reviewed again; production access stays scoped assessment with mutation
 policies disabled. No installation command was run for this update.
+
+Release update, 2026-11-29: signed Hive [`v3.17.0`](https://github.com/ChefTaco/hive/releases/tag/v3.17.0), commit
+`cd10dc43faf74c032e5282a3fe41a6d4e7e754fb`, pins Embermend 0.7.0 (API and
+worker), tag [`v0.7.0`](https://github.com/ChefTaco/Embermend/releases/tag/v0.7.0),
+commit `f1fc4e0a0819410f30916b6ea13f9732ed7a1aaa`, with Magnus 3.7.0 (Hive 3.15.0
+to 3.16.0 pinned 0.6.1, commit `22dd9816aa8450b0ab0d254e19b9b99a43460f37`).
+3.17.0 is withdrawn (3.18.0 refuses it); signed Hive
+[`v3.17.1`](https://github.com/ChefTaco/hive/releases/tag/v3.17.1) and
+[`v3.18.0`](https://github.com/ChefTaco/hive/releases/tag/v3.18.0), commit
+`4e653a6e4365c616f80c27dd261674638283b635`, pin the same Embermend, 3.18.0 with
+Magnus 4.0.0, whose `embermendProtocol` stays 1. Per its
+[changelog](https://github.com/ChefTaco/Embermend/blob/v0.7.0/CHANGELOG.md),
+0.7.0 adds the operator-only `jobs:recover` permission, the Ardent tool
+`embermend_job_reconcile` and `GET /api/v1/schedules`, writes
+`execution.reconciled` only when an observation changes something, adds no
+migration, and needs `jobs:recover` removed from grants and from stored work
+before a rollback to 0.6.1 or earlier. The suite text follows Hive's
+[UPGRADING](https://github.com/ChefTaco/hive/blob/v3.18.0/UPGRADING.md#embermend-jobsrecover-from-3170)
+at `v3.18.0` ("Suite 3.17.0" and "Embermend `jobs:recover`"). Its
+[README](https://github.com/ChefTaco/Embermend/blob/v0.7.0/README.md) still asks
+for Magnus 2.5.0 or newer with its explicit Embermend bridge and no longer claims
+which Embermend a Hive release pins. The
+[acceptance ledger](https://github.com/ChefTaco/Embermend/blob/v0.7.0/docs/ACCEPTANCE.md)
+is unchanged between `v0.6.1` and `v0.7.0` and was not reviewed again;
+production access stays scoped assessment with mutation policies disabled. No
+installation command was run for this update.
