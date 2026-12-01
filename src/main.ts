@@ -89,7 +89,7 @@ app.innerHTML = `
       <h1 id="hero-title">The open source stack for agents <em>you run yourself.</em></h1>
       <p class="hero-lede">Hive:Magnus is ${projectOrder.length === 14 ? "fourteen" : projectOrder.length} independent projects that give AI agents a runtime, a fleet, one model endpoint, memory, skills, identity, security and chat, on your own Linux hosts with your own models. Install the whole stack with one command, or take a single piece.</p>
       <div class="hero-install">${commandBox("Install command")}
-        <p class="hero-install-note">Ubuntu or Debian on amd64 or 64-bit ARM (arm64), including compatible Raspberry Pi models. Guided setup asks before it installs anything.<span class="hero-install-links"><a href="#install">What the script does</a> · <a href="/install.sh">Read it first</a> · <a href="#paths">Use one piece instead</a></span></p>
+        <p class="hero-install-note">Ubuntu or Debian on amd64 or arm64, or 64-bit Raspberry Pi OS on compatible boards. Guided setup asks before it installs anything.<span class="hero-install-links"><a href="#install">What the script does</a> · <a href="/install.sh">Read it first</a> · <a href="#paths">Use one piece instead</a></span></p>
       </div>
       <figure class="hero-shot"><div class="capture-window">${windowBar("HiveXUI / Magnus")}<img src="/captures/fleet-overview.webp" alt="HiveXUI fleet overview with synthetic hosts, health gauges and recent commands" width="2880" height="1800" fetchpriority="high" /></div><figcaption>One browser UI for fleet, identity, models, memory, skills, security and chat. <span>Real HiveXUI capture · synthetic data</span></figcaption></figure>
     </div></section>
@@ -110,7 +110,7 @@ app.innerHTML = `
             <p class="way-note" id="way-note"></p>
           </div>
           <p class="install-meta"><a href="${HIVE_RELEASE_URL}" target="_blank" rel="noopener noreferrer">Latest Hive release</a> · Guides reviewed for <a href="${HIVE_SUITE_RELEASE_URL}" target="_blank" rel="noopener noreferrer">${HIVE_SUITE_VERSION}</a> · <a href="/install.sh">Read install.sh</a></p>
-          <ul class="install-needs" aria-label="What the host needs"><li>Ubuntu 22.04 or 24.04, or Debian 12 or 13, on amd64 or arm64</li><li>2 CPUs, 4 GB of memory and 20 GB of disk for the full profile</li><li>sudo, and a DNS name with a TLS certificate for the browser address</li><li>Your own model endpoint. Inference stays external.</li></ul>
+          <ul class="install-needs" aria-label="What the host needs"><li>Ubuntu 22.04 or 24.04, or Debian 12 or 13, on amd64 or arm64. This includes 64-bit Raspberry Pi OS based on Bookworm or Trixie.</li><li>2 CPUs, 4 GB of memory and 20 GB of disk for the full profile</li><li>sudo, and a DNS name with a TLS certificate for the browser address</li><li>Your own model endpoint. Inference stays external.</li></ul>
         </div>
         <ol class="install-steps" aria-label="What the install does">${installSteps.map(step => `<li><h3>${step.title}</h3><p>${step.text}</p></li>`).join("")}</ol>
       </div>

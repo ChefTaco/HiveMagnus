@@ -58,7 +58,7 @@ A passing disposable rehearsal is not production cutover approval, physical mult
 - The signed services run as UID/GID 1000 (HiveXUI as 101), so run fresh setup as that account (usually the first account on the host) or with sudo.
 - No model runtime: inference stays external.
 
-For Raspberry Pi, use a supported 64-bit (arm64) release. For example, Ubuntu Server 24.04 is available for Raspberry Pi 4 and 5. Check that your board meets the memory and storage requirements above.
+On a compatible Raspberry Pi, guided setup can install Docker Engine and the Compose plugin on 64-bit Raspberry Pi OS based on Debian 12 (Bookworm) or Debian 13 (Trixie). Ubuntu Server 24.04 is also available for Raspberry Pi 4 and 5. Check that your board meets the memory and storage requirements above.
 
 ## Install
 
