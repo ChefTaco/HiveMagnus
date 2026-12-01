@@ -6,15 +6,15 @@
     <meta name="theme-color" content="#f3f6fa" />
     <meta
       name="description"
-      content="Full-stack agent management on your own infrastructure. Install the Hive suite on Linux, explore the architecture, and manage fleet, identity, models, memory, skills, security and chat in one browser UI."
+      content="The open source stack for agents you run yourself: fourteen Apache-2.0 projects for a runtime, a fleet, one model endpoint, memory, skills, identity, security and chat. Install it on Linux with one command, or use a single piece."
     />
     <meta
       property="og:title"
-      content="Hive:Magnus — full-stack agent management"
+      content="Hive:Magnus — the open source stack for agents you run yourself"
     />
     <meta
       property="og:description"
-      content="Deploy your agent stack with Hive. Explore thirteen open source projects, one browser UI, a signed Linux installer and guided Tailscale setup."
+      content="Fourteen open source projects, one browser UI and a signed Linux installer you start with one command. See how the stack fits together, product by product."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://hivemagnus.com/" />
@@ -126,7 +126,7 @@
       "@type": "SoftwareSourceCode",
       "@id": "https://hivemagnus.com/#source-ardentstudio",
       "name": "Ardent Project Studio",
-      "description": "Team projects for Ardent agents: team assignment, the conversation room and deliverable review, as the Studio section of HiveXUI. An optional Hive suite product that reaches agents through Magnus.",
+      "description": "Team projects for Ardent agents: team assignment, the conversation room, deliverable review and the Cognitive Lab, as the Studio section of HiveXUI. An optional Hive suite product that reaches agents through Magnus.",
       "codeRepository": "https://github.com/ChefTaco/ArdentStudio",
       "url": "https://github.com/ChefTaco/ArdentStudio",
       "programmingLanguage": "TypeScript",
@@ -134,6 +134,21 @@
       "subjectOf": {
         "@type": "CreativeWork",
         "url": "https://hivemagnus.com/guides/ardent-studio.md",
+        "encodingFormat": "text/markdown"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://hivemagnus.com/#source-lucent",
+      "name": "Lucent",
+      "description": "Optional Ardent extension for controlled studies of how an agent selects evidence, prospective self-prediction and a safety screen for strategies the agent writes. Starts off; the Cognitive Lab in HiveXUI is its operator view.",
+      "codeRepository": "https://github.com/ChefTaco/Lucent",
+      "url": "https://github.com/ChefTaco/Lucent",
+      "programmingLanguage": "TypeScript",
+      "license": "https://github.com/ChefTaco/Lucent/blob/main/LICENSE",
+      "subjectOf": {
+        "@type": "CreativeWork",
+        "url": "https://hivemagnus.com/guides/lucent.md",
         "encodingFormat": "text/markdown"
       }
     },
@@ -260,7 +275,7 @@
   ]
 }
     </script>
-    <title>Hive:Magnus — full-stack agent management</title>
+    <title>Hive:Magnus — the open source stack for agents you run yourself</title>
   </head>
   <body>
     <div id="app"></div>
@@ -268,13 +283,18 @@
       ><main class="no-script">
         <h1>Hive:Magnus</h1>
         <p>
-          Full-stack agent management on your own infrastructure: run your own
-          assistants, manage the hosts they live on, put every model behind one
-          endpoint, give agents memory and reviewed skills, and investigate and fix
-          security issues with a person in the loop. Operators install the whole
-          suite with Hive; developers can use any product on its own. Enable JavaScript
-          to explore the architecture, product previews and guided setup,
-          or use the <a href="/guides/hive.md">Hive Linux installation guide</a>.
+          The open source stack for agents you run yourself: fourteen Apache-2.0
+          projects that give AI agents a runtime, a fleet, one model endpoint, memory,
+          skills, identity, security and chat, on your own Linux hosts with your own
+          models. Install the whole stack with one command, or use any product on its own.
+        </p>
+        <pre><code>curl -fsSL https://hivemagnus.com/install.sh | bash</code></pre>
+        <p>
+          The script fetches the Hive launcher and opens guided setup, which asks before
+          it installs anything. Read <a href="/install.sh">install.sh</a> first if you
+          prefer, or follow the <a href="/guides/hive.md">Hive Linux installation guide</a>.
+          Enable JavaScript to explore the architecture diagram, product previews and
+          guided walkthroughs.
           <a href="https://tailscale.com/download">Tailscale</a> is our recommended
           optional path to private access to HiveXUI; follow the
           <a href="https://tailscale.com/docs/how-to/set-up-https-certificates">HTTPS setup guide</a>
@@ -287,13 +307,14 @@
           <li><a href="https://github.com/ChefTaco/Emberpath">Emberpath — model routing</a></li>
           <li><a href="https://github.com/ChefTaco/HiveMem">HiveMem — agent memory</a></li>
           <li><a href="https://github.com/ChefTaco/HiveSkills">HiveSkills — skills registry</a></li>
+          <li><a href="https://github.com/ChefTaco/emberfold">Emberfold — context continuity</a></li>
+          <li><a href="https://github.com/ChefTaco/Ardent">Ardent — durable agent runtime</a></li>
+          <li><a href="https://github.com/ChefTaco/Lucent">Lucent — studies of how an agent reasons, an optional Ardent extension</a></li>
+          <li><a href="https://github.com/ChefTaco/ArdentStudio">Ardent Project Studio — team projects for Ardent agents</a></li>
           <li><a href="https://github.com/ChefTaco/magnus">Magnus — fleet operations</a></li>
           <li><a href="https://github.com/ChefTaco/Embermend">Embermend — reviewed remediation</a></li>
-          <li><a href="https://github.com/ChefTaco/Ardent">Ardent — durable agent runtime</a></li>
-          <li><a href="https://github.com/ChefTaco/ArdentStudio">Ardent Project Studio — team projects for Ardent agents</a></li>
           <li><a href="https://github.com/ChefTaco/cindertrace">Cindertrace — security investigations, cases, and evidence</a></li>
           <li><a href="https://github.com/ChefTaco/ChatterMost">ChatterMost — self-hosted conversation</a></li>
-          <li><a href="https://github.com/ChefTaco/emberfold">Emberfold — context continuity</a></li>
           <li><a href="https://github.com/ChefTaco/HiveCommon">HiveCommon — shared server kit</a></li>
           <li><a href="https://github.com/ChefTaco/canvas-word">canvas-word — Word document engine and DOCX codec</a></li>
           <li><a href="https://github.com/HiveMagnus/proser">Proser — writing studio for long-form fiction</a></li>
@@ -308,13 +329,14 @@
           <li><a href="/guides/emberpath.md">Emberpath Markdown guide</a></li>
           <li><a href="/guides/hivemem.md">HiveMem Markdown guide</a></li>
           <li><a href="/guides/hiveskills.md">HiveSkills Markdown guide</a></li>
+          <li><a href="/guides/emberfold.md">Emberfold Markdown guide</a></li>
+          <li><a href="/guides/ardent.md">Ardent Markdown guide</a></li>
+          <li><a href="/guides/lucent.md">Lucent Markdown guide</a></li>
+          <li><a href="/guides/ardent-studio.md">Ardent Project Studio Markdown guide</a></li>
           <li><a href="/guides/magnus.md">Magnus Markdown guide</a></li>
           <li><a href="/guides/embermend.md">Embermend Markdown guide</a></li>
-          <li><a href="/guides/ardent.md">Ardent Markdown guide</a></li>
-          <li><a href="/guides/ardent-studio.md">Ardent Project Studio Markdown guide</a></li>
           <li><a href="/guides/cindertrace.md">Cindertrace Markdown guide</a></li>
           <li><a href="/guides/chattermost.md">ChatterMost Markdown guide</a></li>
-          <li><a href="/guides/emberfold.md">Emberfold Markdown guide</a></li>
         </ul>
       </main></noscript
     >

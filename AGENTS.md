@@ -7,9 +7,15 @@ it does not ship any of them. Each product's own repository is the source of tru
 ## Layout
 
 - `index.html`: page shell, head metadata and the Schema.org JSON-LD graph.
-- `src/main.ts`, `src/style.css`: all homepage content (product sections, architecture,
-  walkthroughs) and its behavior. It reads the reviewed suite release and its pins from
-  `virtual:hm-versions`.
+- `src/`: the homepage. `content.ts` holds its words (the fourteen products in four layers, the
+  outcomes, the install steps, the developer pieces and the product screens), `walkthroughs.ts`
+  the interactive walkthroughs, `diagram.ts` the architecture figure (an SVG diagram for wide
+  screens and a stacked map for narrow ones, from the same labels), `icons.ts` the icons,
+  `main.ts` the markup and behavior and `style.css` the styles. `release.ts` reads the reviewed
+  suite release and its pins from `virtual:hm-versions`.
+- `public/install.sh`: the bootstrap script behind the homepage's one-line install,
+  `curl -fsSL https://hivemagnus.com/install.sh | bash`. It only clones the Hive launcher and
+  starts `hive.sh`; `scripts/install-script.test.mjs` tests it with stub commands.
 - `data/versions.json`: the one source of version facts, generated from the signed Hive release
   manifests by `scripts/sync-versions.mjs`: every 3.x release with its pinned versions, digests,
   staged Ardent and publication date, the reviewed release (`current`), and hand-written upgrade
@@ -19,7 +25,7 @@ it does not ship any of them. Each product's own repository is the source of tru
   build and in the dev server. The helpers are in `scripts/lib/`.
 - `public/`: copied into `dist/`, with tokens filled. Agent docs (`llms.txt`, `index.md`,
   `guides/*.md`), captures, `_headers` (security headers and CSP), `_redirects`, `404.html`,
-  `sitemap.xml`, `.well-known/security.txt` and font licenses.
+  `sitemap.xml`, `install.sh`, `.well-known/security.txt` and font licenses.
 - `scripts/`: the site, version, link and browser checks, the version sync, unit tests, the
   capture scripts, the Emberfold sample input and the Gitleaks tooling.
 - `docs/`: [deployment and rollback](docs/deployment.md), [media provenance](docs/media.md),
@@ -68,9 +74,19 @@ Activate the hooks once per clone with `git config core.hooksPath .githooks` aft
   product's own retained UI (the standalone Magnus console, the Cindertrace console and lab) is
   described as that product's, not as HiveXUI.
 - Ardent has its own repository and guide and can be managed by Magnus; it is headless and its
-  section shows Magnus mission control. Ardent Project Studio has a guide but no product
-  section. Emberfold shows a verified CLI excerpt. Inference runtimes and model storage stay
-  external to Hive.
+  section shows Magnus mission control. Emberfold shows a verified CLI excerpt. Lucent and
+  Ardent Project Studio have no capture yet: their sections show drawings labelled `DRAWING`
+  (Lucent's four modes, Studio's four areas), never a mock-up that could pass for a screen.
+  Inference runtimes and model storage stay external to Hive.
+- Lucent is an optional Ardent extension, not a component of the Hive manifest, so it has no
+  version token. Its claims stay tied to its acceptance ledger at the reviewed tag: say what has
+  run live and what has fixture coverage only, and that it starts off.
+- `public/install.sh` stays a thin bootstrap: it may clone or update the Hive launcher from
+  `https://github.com/ChefTaco/hive.git`, ask before installing git, and start `hive.sh`. It
+  must not install anything else, run as root on its own, pin or download a release itself, or
+  name another host. Everything it runs from one `main` function called on its last line, so a
+  cut-off download runs nothing. Test a change in a disposable container, never on an operator
+  host, and keep the homepage's "From a clone" command equal to what it does.
 - Embermend claims stay tied to its acceptance ledger and compatible signed Hive releases;
   production starts with scoped assessment and disabled mutation policies.
 
@@ -80,6 +96,12 @@ Activate the hooks once per clone with `git config core.hooksPath .githooks` aft
   SHA-256 in `public/_headers` (`npm run check` prints the expected value). Do not loosen the policy.
 - Every Markdown guide must also be listed in `public/llms.txt`, `public/sitemap.xml`, the
   no-JavaScript fallback and the JSON-LD graph in `index.html`; `npm run check` enforces it.
+- The page's CSP has `style-src 'self'`: no `style` attributes or `<style>` elements, in the
+  HTML or in the SVG diagram. Style by class in `src/style.css`; SVG presentation attributes
+  are fine.
+- A product added to `projects` in `src/content.ts` must also get a place in a layer, a screen
+  in `areas`, a node in both figures of `src/diagram.ts` and an accent in `src/style.css`;
+  `npm run check:browser` checks that the page and both figures show every product.
 - Write the reviewed release and its pins in docs as tokens, not literals: `{{hm.suite}}`,
   `{{hm.version:COMPONENT}}` and `{{hm.since:COMPONENT}}` (components are the manifest's, plus
   `ardent` and `magnus-agent`). An unknown token fails the build. Literal versions in dated

@@ -90,3 +90,15 @@ the PNG at 1200 × 630. No production data or new operational image is introduce
 The 2026-11-17 social preview adds Ardent Project Studio, so it names all thirteen
 projects, and the footer reads "Thirteen open source projects". Only text changed;
 the capture is the same synthetic `fleet-overview.webp`.
+
+## Drawn figures, 2026-12-01
+
+Two product sections and the architecture have figures that are drawings, not captures. They are HTML and SVG in the page, built from text in `src/content.ts` and `src/diagram.ts`, and contain no screenshot.
+
+| Figure | Where | What it states | Source |
+| --- | --- | --- | --- |
+| Lucent's four modes | Lucent section, labelled `DRAWING` | `off`, `observe`, `advise`, `automatic-within-policy` and what each may do on an ordinary task | The modes table of Lucent's README at tag `v0.2.2` |
+| Studio's four areas | Ardent Project Studio section, labelled `DRAWING` | Team, Room, Agents and the Cognitive Lab | HiveXUI's `docs/STUDIO.md` and changelog at tag `v0.19.0` |
+| Architecture diagram | Architecture section | The HTTPS ingress, HiveXUI and Oathweave, the products behind their own APIs, the fleet hosts Magnus manages and external inference | The product guides on this site and Hive's `docs/HIVE_ARCHITECTURE.md` |
+
+Lucent's Cognitive Lab and Studio have no capture yet. When they get one, it follows the rules above: a disposable installation, synthetic data and a review of every image at full size. Until then the drawings keep their `DRAWING` label, so nobody takes them for a product screen.
