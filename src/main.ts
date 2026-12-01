@@ -96,7 +96,7 @@ app.innerHTML = `
     <div class="shell proof-strip" role="group" aria-label="What sets it apart">${proofPoints.map(point => `<div>${icon(point.icon)}<span><strong>${point.title}</strong><small>${point.text}</small></span></div>`).join("")}</div>
 
     <section class="uses-section shell" id="uses" aria-labelledby="uses-title">
-      <div class="section-head"><div><span class="section-kicker">WHY IT EXISTS</span><h2 id="uses-title">A demo needs a prompt.<br/><span>An agent you rely on needs a stack.</span></h2></div><p>Somewhere to run, a model that stays reachable, memory, tools it can trust and people it answers to. Each of those is a product here, and each has one job.</p></div>
+      <div class="section-head"><div><span class="section-kicker">WHY IT EXISTS</span><h2 id="uses-title">What an agent needs<br/><span>once you depend on it.</span></h2></div><p>Somewhere to run, a model that stays reachable, memory, tools it can trust and people it answers to. Each of those is a product here, and each has one job.</p></div>
       <ul class="use-cases">${useCases.map(u => `<li class="use-case"><span class="use-case-icon">${icon(u.icon)}</span><h3>${u.title}</h3><p>${u.story}</p><div class="use-case-uses"><span>USES</span>${u.uses.map(id => `<a href="#interface-${id}">${projects[id].name}</a>`).join("")}</div></li>`).join("")}</ul>
     </section>
 
@@ -133,7 +133,7 @@ app.innerHTML = `
       <div class="section-head"><div><span class="section-kicker">FOR DEVELOPERS</span><h2 id="paths-title">Take one piece.<br/><span>Leave the rest.</span></h2></div><p>You do not need the suite to use its parts. These install from npm or run as one container, each from its own repository and release.</p></div>
       <ul class="dev-pieces">${developerPieces.map(piece => `<li><h3>${piece.title}</h3><code>${escapeHtml(piece.code)}</code><p>${piece.text}</p><a href="${piece.href}">${piece.label} ${icon("arrow")}</a></li>`).join("")}</ul>
       <div class="open-source">
-        <div><h3>Open, all the way down</h3><p>Every repository is Apache-2.0, with its own changelog and releases. Nearly all carry a CONTRIBUTING.md and an AGENTS.md for coding agents.</p><a class="text-link" href="https://github.com/ChefTaco" target="_blank" rel="noopener noreferrer">Source on GitHub ${icon("external")}</a></div>
+        <div><h3>Open, all the way down</h3><p>Every repository is Apache-2.0, with its own changelog and releases. Each carries a CONTRIBUTING.md and an AGENTS.md for coding agents.</p><a class="text-link" href="https://github.com/ChefTaco" target="_blank" rel="noopener noreferrer">Source on GitHub ${icon("external")}</a></div>
         <div><h3>Docs your agent can read</h3><p>Every guide is plain Markdown with prerequisites, commands and the source revision it was checked against, indexed by an llms.txt.</p><a class="text-link" href="#agents">Agent-ready docs ${icon("arrow")}</a></div>
         <div><h3>Part of the suite, your way</h3><p>Hive's <code>custom</code> profile installs only the products you select, and a reviewed installation file runs <code>plan</code> and <code>install</code> unattended.</p><a class="text-link" href="/guides/hive.md">Hive guide ${icon("arrow")}</a></div>
       </div>

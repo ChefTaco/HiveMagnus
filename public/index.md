@@ -39,7 +39,7 @@ See the [Hive guide](https://hivemagnus.com/guides/hive.md) for each step.
 - `npx @hivemagnus/magnus init` runs the fleet manager on one host without Hive ([Magnus guide](https://hivemagnus.com/guides/magnus.md)).
 - Hive's `custom` profile installs only the products you select, and a reviewed installation file runs `plan` and `install` unattended ([Hive guide](https://hivemagnus.com/guides/hive.md#repeatable-plans)).
 
-Every repository is Apache-2.0, and all but the newest, Lucent, have an AGENTS.md for people and coding agents who contribute.
+Every repository is Apache-2.0 and has an AGENTS.md for people and coding agents who contribute.
 
 ## Choose a project
 

@@ -48,6 +48,7 @@ These public projects are not products of a Hive installation and have no guide 
 - [Magnus AGENTS.md](https://raw.githubusercontent.com/ChefTaco/magnus/main/AGENTS.md): Repository setup, checks, and contribution guidance.
 - [Ardent AGENTS.md](https://raw.githubusercontent.com/ChefTaco/Ardent/main/AGENTS.md): Privacy rules, runtime invariants, and repository checks.
 - [Ardent Project Studio AGENTS.md](https://raw.githubusercontent.com/ChefTaco/ArdentStudio/main/AGENTS.md): Repository setup and checks.
+- [Lucent AGENTS.md](https://raw.githubusercontent.com/ChefTaco/Lucent/main/AGENTS.md): Privacy rules, plugin invariants, and repository checks.
 - [Cindertrace AGENTS.md](https://raw.githubusercontent.com/ChefTaco/cindertrace/main/AGENTS.md): Privacy gates, security boundaries, setup, and verification.
 - [ChatterMost AGENTS.md](https://raw.githubusercontent.com/ChefTaco/ChatterMost/main/AGENTS.md): Installation runbook and repository checks.
 - [Emberfold AGENTS.md](https://raw.githubusercontent.com/ChefTaco/emberfold/main/AGENTS.md): Repository setup, contracts, and verification.
