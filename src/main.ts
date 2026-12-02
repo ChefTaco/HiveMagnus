@@ -36,6 +36,20 @@ if (!app) throw new Error("Missing app root");
 const brand = `<span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>Hive<span class="brand-colon">:</span>Magnus</span>`;
 const commandBox = (label: string, modifier = "") =>
   `<div class="command${modifier}"><span class="command-prompt" aria-hidden="true">$</span><pre tabindex="0" aria-label="${label}"><code>${escapeHtml(installCommand)}</code></pre><button type="button" data-copy-text="${escapeHtml(installCommand)}" aria-label="Copy the install command">${icon("copy")}<span>Copy</span></button></div>`;
+const starterRevision = "a8767c6d5a5ec0dd5bdd6e34921059039452159c";
+const starterPath = "client/examples/upgrade-brief";
+const starterCommand = [
+  "git clone https://github.com/ChefTaco/Ardent.git",
+  "cd Ardent",
+  `git checkout --detach ${starterRevision}`,
+  "npm ci && npm run build && npm run client:build",
+  'export ARDENT_LLAMA_BASE_URL=http://127.0.0.1:8080',
+  'export ARDENT_LLAMA_MODEL=your-loaded-model',
+  `run=$(node ${starterPath}/local.mjs demo)`,
+  'cat "$run/brief.json"',
+  `node ${starterPath}/grading/score.mjs "$run"`,
+].join("\n");
+
 const windowBar = (title: string) => `<div class="window-bar"><span class="window-dots" aria-hidden="true">● ● ●</span><span>${title}</span>${icon("hivexui")}</div>`;
 
 const emberfoldTerminal = `<div class="screen-terminal"><div class="terminal-top"><span>EMBERFOLD / CLI</span><span>SYNTHETIC INPUT</span></div><p><span>$</span> emberfold prepare --input emberfold.json --dry-run</p><pre tabindex="0" aria-label="Excerpt from actual Emberfold dry run output">{
@@ -87,7 +101,10 @@ app.innerHTML = `
     <section class="hero" id="top" aria-labelledby="hero-title"><div class="shell hero-inner">
       <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>OPEN SOURCE · APACHE-2.0 · SELF-HOSTED</p>
       <h1 id="hero-title">The open source stack for agents <em>you run yourself.</em></h1>
-      <p class="hero-lede">Hive:Magnus is ${projectOrder.length === 14 ? "fourteen" : projectOrder.length} independent projects that give AI agents a runtime, a fleet, one model endpoint, memory, skills, identity, security and chat, on your own Linux hosts with your own models. Install the whole stack with one command, or take a single piece.</p>
+      <p class="hero-lede">Build an agent on your own model, inspect the work it did, and bring it onto a fleet when you need one.</p>
+      <nav class="hero-intents" aria-label="Choose how to start">
+        <a href="#build-agent">Build your first agent ${icon("arrow")}</a><a href="#install">Install the suite</a>
+      </nav>
       <div class="hero-install">${commandBox("Install command")}
         <p class="hero-install-note">Ubuntu or Debian on amd64 or arm64, or 64-bit Raspberry Pi OS on compatible boards. Guided setup asks before it installs anything.<span class="hero-install-links"><a href="#install">What the script does</a> · <a href="/install.sh">Read it first</a> · <a href="#paths">Use one piece instead</a></span></p>
       </div>
@@ -131,6 +148,18 @@ app.innerHTML = `
 
     <section class="build-section" id="paths" aria-labelledby="paths-title"><div class="shell">
       <div class="section-head"><div><span class="section-kicker">FOR DEVELOPERS</span><h2 id="paths-title">Take one piece.<br/><span>Leave the rest.</span></h2></div><p>You do not need the suite to use its parts. These install from npm or run as one container, each from its own repository and release.</p></div>
+      <article class="starter" id="build-agent" aria-labelledby="starter-title">
+        <div><h3 id="starter-title">Build your first agent</h3>
+        <p>Give Ardent two release notes and an amendment. It writes a cited upgrade brief. An independent grader checks the order, the prerequisite, the retired command, and their sources.</p>
+        <p>Use Node.js from Ardent’s checkout and a running, tool-capable OpenAI-compatible model. Substitute your endpoint and its loaded model name below.</p>
+        <details><summary>Model connection troubleshooting</summary><p>Check that the server lists your model at <code>/v1/models</code>. Copy the exact ID, supply the endpoint key if required, and enable tool calls so the agent can write the brief. A failed grade and a failed model request have separate entries in the run directory.</p></details>
+        <a class="text-link" href="https://github.com/ChefTaco/Ardent/tree/${starterRevision}/${starterPath}">Open the starter source ${icon("external")}</a></div>
+        <div class="starter-code"><div class="starter-toolbar"><span>Local terminal</span><button type="button" data-copy-text="${escapeHtml(starterCommand)}" aria-label="Copy the agent quickstart">Copy commands</button></div>
+        <pre tabindex="0" aria-label="Agent quickstart commands"><code>${escapeHtml(starterCommand)}</code></pre></div>
+        <div class="starter-next" id="improve-agent"><h3>Improve an agent</h3><p>Edit <code>${starterPath}/rule.txt</code> and ask for two-space indentation with the same six fields. Repeat the final three commands and compare the two briefs and their rubric results. The run directory also holds the task ID, artifact digest, and model attempts.</p>
+        <p>The reviewer caught a seeded prerequisite error. Across two runs on the same held-out cases, the reviewer introduced formatting defects in one run and corrected them in the other. <a href="/workflow-study.md">Read the cases, timing and token results</a>.</p>
+        <a class="text-link" href="/guides/ardent-studio.md">Review work in Studio ${icon("arrow")}</a></div>
+      </article>
       <ul class="dev-pieces">${developerPieces.map(piece => `<li><h3>${piece.title}</h3><code>${escapeHtml(piece.code)}</code><p>${piece.text}</p><a href="${piece.href}">${piece.label} ${icon("arrow")}</a></li>`).join("")}</ul>
       <div class="open-source">
         <div><h3>Open, all the way down</h3><p>Every repository is Apache-2.0, with its own changelog and releases. Each carries a CONTRIBUTING.md and an AGENTS.md for coding agents.</p><a class="text-link" href="https://github.com/ChefTaco" target="_blank" rel="noopener noreferrer">Source on GitHub ${icon("external")}</a></div>

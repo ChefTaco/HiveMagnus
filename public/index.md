@@ -4,6 +4,8 @@
 
 [Visual site](https://hivemagnus.com/) · [Agent index](https://hivemagnus.com/llms.txt) · [Compatibility matrix](https://hivemagnus.com/compatibility.md) · [All guides in one file](https://hivemagnus.com/llms-full.txt)
 
+[Build your first agent](https://hivemagnus.com/#build-agent) uses an editable rule and a local model to write and grade a cited release brief. [Improve an agent](https://hivemagnus.com/#improve-agent) shows how to change the rule and inspect the next run.
+
 ## What it is good for
 
 Hive:Magnus is a set of open source products for running AI agents on infrastructure you own. Each product has one job and its own repository, release and API; Hive installs a tested, signed combination of them and HiveXUI puts them in one browser UI.
@@ -122,3 +124,9 @@ Lucent 0.3 is young: its acceptance ledger separates what has run live from what
 Embermend is optional in compatible signed Hive releases and requires Magnus. Begin with explicitly scoped assessment; production mutation policies remain disabled until authorized. Its acceptance ledger records bounded reference workflows, failure recovery and coverage limits.
 
 The ecosystem products, HiveCommon and Proser use Apache-2.0; canvas-word's forks use MIT. Read the relevant repository's AGENTS.md before contributing. See the [site source](https://github.com/ChefTaco/HiveMagnus) for the website itself.
+
+Read the [upgrade-brief workflow study](/workflow-study.md) for the seeded correction, four matched comparisons and their time, token and defect counts.
+
+For a model connection failure, verify the endpoint’s `/v1/models` response, the exact model ID, any required endpoint key, and support for tool calls. Keep setup time separate from the first successful task.
+
+The released starter source is [Ardent 3.9.0](https://github.com/ChefTaco/Ardent/tree/a8767c6d5a5ec0dd5bdd6e34921059039452159c/client/examples/upgrade-brief). To make a visible second revision, request two-space JSON indentation while keeping the same six fields, then compare the artifact digests and grades.

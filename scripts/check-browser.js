@@ -25,10 +25,18 @@ async function checkBrowser(page) {
 
   // The install command is in the hero, and the script it names is served.
   const installCommand = "curl -fsSL https://hivemagnus.com/install.sh | bash";
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  const startChoices = page.getByRole("navigation", { name: "Choose how to start" });
+  await startChoices.getByRole("link", { name: "Build your first agent" }).click();
+  assert(new URL(page.url()).hash === "#build-agent", "Developer entry reaches the executable starter");
+  const starter = page.locator("#build-agent");
+  await starter.getByRole("button", { name: "Copy the agent quickstart" }).click();
+  assert((await page.evaluate(() => navigator.clipboard.readText())).includes("local.mjs demo"), "Starter copies runnable commands");
+  clipboardChecks++;
+  await page.evaluate(() => window.scrollTo(0, 0));
   const heroBox = page.locator(".hero .command");
   assert(await heroBox.locator("code").textContent() === installCommand, "Hero install command");
   assert(await heroBox.evaluate(el => { const r = el.getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight; }), "The install command is visible without scrolling at 1440 by 1000");
-  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
   await heroBox.getByRole("button", { name: "Copy the install command" }).click();
   assert(await clipboard() === installCommand, "Hero clipboard"); clipboardChecks++;
   const script = await page.request.get(new URL("/install.sh", page.url()).href);

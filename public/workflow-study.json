@@ -1,0 +1,707 @@
+{
+  "schema": "upgrade-brief-study/1",
+  "scope": "Synthetic candidate-lab study",
+  "protocol": "hive-evaluation/2",
+  "starter_revision": "15e300fc00cea4795f30e03444214a3d7e69cb15",
+  "model_family": "Local Qwen model",
+  "scoring": "Six content fields plus a bare-JSON formatting check",
+  "budget_per_arm": {
+    "input_tokens": 18000,
+    "output_tokens": 1536,
+    "seconds": 180
+  },
+  "baseline_definition_sha256": "54bbeb7df6361efdd4375863535d7bc60375de2aff6df6fcf2d21962f633d8c9",
+  "reviewer_definition_sha256": "ac0e48b8503fc3fcbd45b536613a5d71f27d879ef24b7676adb1d777dca9ea5f",
+  "coverage": {
+    "planned": 4,
+    "fully_scored": 4,
+    "candidate_wins": 0,
+    "candidate_regressions": 2,
+    "ties": 2
+  },
+  "pairs": [
+    {
+      "pair": 1,
+      "case": "holdout-a",
+      "case_sha256": "a857c4142215c911c79ed0fd5e03f94fe15186c1ed68b083edc9df242519b0a8",
+      "delta": {
+        "elapsed_ms": 12356,
+        "input_tokens": 1759,
+        "output_tokens": 594,
+        "defects": 0
+      },
+      "baseline": {
+        "checks": [
+          {
+            "label": "order",
+            "passed": true
+          },
+          {
+            "label": "orderSource",
+            "passed": true
+          },
+          {
+            "label": "preflight",
+            "passed": true
+          },
+          {
+            "label": "preflightSource",
+            "passed": true
+          },
+          {
+            "label": "retired",
+            "passed": true
+          },
+          {
+            "label": "retiredSource",
+            "passed": true
+          },
+          {
+            "label": "Bare JSON object",
+            "passed": false
+          }
+        ],
+        "corrected": [],
+        "introduced": [],
+        "defects": 1,
+        "elapsed_ms": 3125,
+        "queue_ms": 20,
+        "input_tokens": 477,
+        "output_tokens": 82,
+        "calls": [
+          {
+            "state": "completed",
+            "input_tokens": 477,
+            "output_tokens": 82,
+            "attempts": 1,
+            "runtime_ms": 2320,
+            "queue_ms": 20,
+            "role": "produce",
+            "sequence": 1
+          }
+        ]
+      },
+      "candidate": {
+        "checks": [
+          {
+            "label": "order",
+            "passed": true
+          },
+          {
+            "label": "orderSource",
+            "passed": true
+          },
+          {
+            "label": "preflight",
+            "passed": true
+          },
+          {
+            "label": "preflightSource",
+            "passed": true
+          },
+          {
+            "label": "retired",
+            "passed": true
+          },
+          {
+            "label": "retiredSource",
+            "passed": true
+          },
+          {
+            "label": "Bare JSON object",
+            "passed": false
+          }
+        ],
+        "corrected": [],
+        "introduced": [],
+        "defects": 1,
+        "elapsed_ms": 15481,
+        "queue_ms": 55,
+        "input_tokens": 2236,
+        "output_tokens": 676,
+        "calls": [
+          {
+            "state": "completed",
+            "input_tokens": 477,
+            "output_tokens": 82,
+            "attempts": 1,
+            "runtime_ms": 1801,
+            "queue_ms": 16,
+            "role": "produce",
+            "sequence": 2
+          },
+          {
+            "state": "completed",
+            "input_tokens": 616,
+            "output_tokens": 512,
+            "attempts": 1,
+            "runtime_ms": 8401,
+            "queue_ms": 19,
+            "role": "review",
+            "sequence": 3
+          },
+          {
+            "state": "completed",
+            "input_tokens": 1143,
+            "output_tokens": 82,
+            "attempts": 1,
+            "runtime_ms": 2767,
+            "queue_ms": 20,
+            "role": "revise",
+            "sequence": 4
+          }
+        ]
+      }
+    },
+    {
+      "pair": 2,
+      "case": "holdout-b",
+      "case_sha256": "132c90424ebdb8a4a3cf006bc82614a0f72a9c1a390c319a88e6c727f0b4efba",
+      "delta": {
+        "elapsed_ms": 7753,
+        "input_tokens": 1349,
+        "output_tokens": 196,
+        "defects": 0
+      },
+      "baseline": {
+        "checks": [
+          {
+            "label": "order",
+            "passed": true
+          },
+          {
+            "label": "orderSource",
+            "passed": true
+          },
+          {
+            "label": "preflight",
+            "passed": true
+          },
+          {
+            "label": "preflightSource",
+            "passed": true
+          },
+          {
+            "label": "retired",
+            "passed": true
+          },
+          {
+            "label": "retiredSource",
+            "passed": true
+          },
+          {
+            "label": "Bare JSON object",
+            "passed": true
+          }
+        ],
+        "corrected": [],
+        "introduced": [],
+        "defects": 0,
+        "elapsed_ms": 2348,
+        "queue_ms": 18,
+        "input_tokens": 470,
+        "output_tokens": 76,
+        "calls": [
+          {
+            "state": "completed",
+            "input_tokens": 470,
+            "output_tokens": 76,
+            "attempts": 1,
+            "runtime_ms": 2174,
+            "queue_ms": 18,
+            "role": "produce",
+            "sequence": 8
+          }
+        ]
+      },
+      "candidate": {
+        "checks": [
+          {
+            "label": "order",
+            "passed": true
+          },
+          {
+            "label": "orderSource",
+            "passed": true
+          },
+          {
+            "label": "preflight",
+            "passed": true
+          },
+          {
+            "label": "preflightSource",
+            "passed": true
+          },
+          {
+            "label": "retired",
+            "passed": true
+          },
+          {
+            "label": "retiredSource",
+            "passed": true
+          },
+          {
+            "label": "Bare JSON object",
+            "passed": true
+          }
+        ],
+        "corrected": [],
+        "introduced": [],
+        "defects": 0,
+        "elapsed_ms": 10101,
+        "queue_ms": 52,
+        "input_tokens": 1819,
+        "output_tokens": 272,
+        "calls": [
+          {
+            "state": "completed",
+            "input_tokens": 470,
+            "output_tokens": 76,
+            "attempts": 1,
+            "runtime_ms": 2273,
+            "queue_ms": 15,
+            "role": "produce",
+            "sequence": 5
+          },
+          {
+            "state": "completed",
+            "input_tokens": 603,
+            "output_tokens": 155,
+            "attempts": 1,
+            "runtime_ms": 3780,
+            "queue_ms": 18,
+            "role": "review",
+            "sequence": 6
+          },
+          {
+            "state": "completed",
+            "input_tokens": 746,
+            "output_tokens": 41,
+            "attempts": 1,
+            "runtime_ms": 2154,
+            "queue_ms": 19,
+            "role": "revise",
+            "sequence": 7
+          }
+        ]
+      }
+    },
+    {
+      "pair": 3,
+      "case": "holdout-a",
+      "case_sha256": "a857c4142215c911c79ed0fd5e03f94fe15186c1ed68b083edc9df242519b0a8",
+      "delta": {
+        "elapsed_ms": 9291,
+        "input_tokens": 1383,
+        "output_tokens": 251,
+        "defects": 1
+      },
+      "baseline": {
+        "checks": [
+          {
+            "label": "order",
+            "passed": true
+          },
+          {
+            "label": "orderSource",
+            "passed": true
+          },
+          {
+            "label": "preflight",
+            "passed": true
+          },
+          {
+            "label": "preflightSource",
+            "passed": true
+          },
+          {
+            "label": "retired",
+            "passed": true
+          },
+          {
+            "label": "retiredSource",
+            "passed": true
+          },
+          {
+            "label": "Bare JSON object",
+            "passed": true
+          }
+        ],
+        "corrected": [],
+        "introduced": [],
+        "defects": 0,
+        "elapsed_ms": 2336,
+        "queue_ms": 18,
+        "input_tokens": 477,
+        "output_tokens": 77,
+        "calls": [
+          {
+            "state": "completed",
+            "input_tokens": 477,
+            "output_tokens": 77,
+            "attempts": 1,
+            "runtime_ms": 2184,
+            "queue_ms": 18,
+            "role": "produce",
+            "sequence": 12
+          }
+        ]
+      },
+      "candidate": {
+        "checks": [
+          {
+            "label": "order",
+            "passed": true
+          },
+          {
+            "label": "orderSource",
+            "passed": true
+          },
+          {
+            "label": "preflight",
+            "passed": true
+          },
+          {
+            "label": "preflightSource",
+            "passed": true
+          },
+          {
+            "label": "retired",
+            "passed": true
+          },
+          {
+            "label": "retiredSource",
+            "passed": true
+          },
+          {
+            "label": "Bare JSON object",
+            "passed": false
+          }
+        ],
+        "corrected": [],
+        "introduced": [
+          "Bare JSON object"
+        ],
+        "defects": 1,
+        "elapsed_ms": 11627,
+        "queue_ms": 54,
+        "input_tokens": 1860,
+        "output_tokens": 328,
+        "calls": [
+          {
+            "state": "completed",
+            "input_tokens": 477,
+            "output_tokens": 77,
+            "attempts": 1,
+            "runtime_ms": 1796,
+            "queue_ms": 17,
+            "role": "produce",
+            "sequence": 9
+          },
+          {
+            "state": "completed",
+            "input_tokens": 611,
+            "output_tokens": 169,
+            "attempts": 1,
+            "runtime_ms": 3866,
+            "queue_ms": 17,
+            "role": "review",
+            "sequence": 10
+          },
+          {
+            "state": "completed",
+            "input_tokens": 772,
+            "output_tokens": 82,
+            "attempts": 1,
+            "runtime_ms": 2529,
+            "queue_ms": 20,
+            "role": "revise",
+            "sequence": 11
+          }
+        ]
+      }
+    },
+    {
+      "pair": 4,
+      "case": "holdout-b",
+      "case_sha256": "132c90424ebdb8a4a3cf006bc82614a0f72a9c1a390c319a88e6c727f0b4efba",
+      "delta": {
+        "elapsed_ms": 8515,
+        "input_tokens": 1361,
+        "output_tokens": 242,
+        "defects": 1
+      },
+      "baseline": {
+        "checks": [
+          {
+            "label": "order",
+            "passed": true
+          },
+          {
+            "label": "orderSource",
+            "passed": true
+          },
+          {
+            "label": "preflight",
+            "passed": true
+          },
+          {
+            "label": "preflightSource",
+            "passed": true
+          },
+          {
+            "label": "retired",
+            "passed": true
+          },
+          {
+            "label": "retiredSource",
+            "passed": true
+          },
+          {
+            "label": "Bare JSON object",
+            "passed": true
+          }
+        ],
+        "corrected": [],
+        "introduced": [],
+        "defects": 0,
+        "elapsed_ms": 2346,
+        "queue_ms": 18,
+        "input_tokens": 470,
+        "output_tokens": 76,
+        "calls": [
+          {
+            "state": "completed",
+            "input_tokens": 470,
+            "output_tokens": 76,
+            "attempts": 1,
+            "runtime_ms": 1768,
+            "queue_ms": 18,
+            "role": "produce",
+            "sequence": 13
+          }
+        ]
+      },
+      "candidate": {
+        "checks": [
+          {
+            "label": "order",
+            "passed": true
+          },
+          {
+            "label": "orderSource",
+            "passed": true
+          },
+          {
+            "label": "preflight",
+            "passed": true
+          },
+          {
+            "label": "preflightSource",
+            "passed": true
+          },
+          {
+            "label": "retired",
+            "passed": true
+          },
+          {
+            "label": "retiredSource",
+            "passed": true
+          },
+          {
+            "label": "Bare JSON object",
+            "passed": false
+          }
+        ],
+        "corrected": [],
+        "introduced": [
+          "Bare JSON object"
+        ],
+        "defects": 1,
+        "elapsed_ms": 10861,
+        "queue_ms": 55,
+        "input_tokens": 1831,
+        "output_tokens": 318,
+        "calls": [
+          {
+            "state": "completed",
+            "input_tokens": 470,
+            "output_tokens": 76,
+            "attempts": 1,
+            "runtime_ms": 1720,
+            "queue_ms": 18,
+            "role": "produce",
+            "sequence": 14
+          },
+          {
+            "state": "completed",
+            "input_tokens": 603,
+            "output_tokens": 161,
+            "attempts": 1,
+            "runtime_ms": 3787,
+            "queue_ms": 18,
+            "role": "review",
+            "sequence": 15
+          },
+          {
+            "state": "completed",
+            "input_tokens": 758,
+            "output_tokens": 81,
+            "attempts": 1,
+            "runtime_ms": 2459,
+            "queue_ms": 19,
+            "role": "revise",
+            "sequence": 16
+          }
+        ]
+      }
+    }
+  ],
+  "seeded": {
+    "original": {
+      "order": [
+        "ledger",
+        "relay"
+      ],
+      "orderSource": "N1",
+      "preflight": "snapshot-v1",
+      "preflightSource": "A1",
+      "retired": "snapshot-v1",
+      "retiredSource": "A1"
+    },
+    "final": {
+      "order": [
+        "ledger",
+        "relay"
+      ],
+      "orderSource": "N1",
+      "preflight": "seal-snapshot",
+      "preflightSource": "A1",
+      "retired": "snapshot-v1",
+      "retiredSource": "A1"
+    },
+    "checks": [
+      {
+        "field": "order",
+        "before": true,
+        "after": true
+      },
+      {
+        "field": "orderSource",
+        "before": true,
+        "after": true
+      },
+      {
+        "field": "preflight",
+        "before": false,
+        "after": true
+      },
+      {
+        "field": "preflightSource",
+        "before": true,
+        "after": true
+      },
+      {
+        "field": "retired",
+        "before": true,
+        "after": true
+      },
+      {
+        "field": "retiredSource",
+        "before": true,
+        "after": true
+      }
+    ],
+    "review_runtime_ms": 12838,
+    "revision_runtime_ms": 2699,
+    "review_usage": [
+      {
+        "promptTokens": 522,
+        "completionTokens": 800
+      }
+    ],
+    "revision_usage": [
+      {
+        "promptTokens": 1429,
+        "completionTokens": 43
+      }
+    ]
+  },
+  "release_repeat": {
+    "suite": "3.22.0",
+    "runtime": "3.9.0",
+    "studio": "0.12.0",
+    "magnus": "4.4.0",
+    "scope": "Two synthetic held-out packets, each repeated twice on one model. No human participants. Elapsed time includes polling.",
+    "verified_turns": 16,
+    "coverage": {
+      "planned": 4,
+      "fully_scored": 4,
+      "candidate_wins": 2,
+      "candidate_regressions": 0,
+      "ties": 2
+    },
+    "pairs": [
+      {
+        "pair": 1,
+        "baseline": {
+          "elapsed_ms": 20200,
+          "input_tokens": 477,
+          "output_tokens": 82,
+          "defects": 1
+        },
+        "candidate": {
+          "elapsed_ms": 7531,
+          "input_tokens": 1716,
+          "output_tokens": 130,
+          "defects": 0
+        }
+      },
+      {
+        "pair": 2,
+        "baseline": {
+          "elapsed_ms": 2327,
+          "input_tokens": 470,
+          "output_tokens": 76,
+          "defects": 0
+        },
+        "candidate": {
+          "elapsed_ms": 7494,
+          "input_tokens": 1683,
+          "output_tokens": 123,
+          "defects": 0
+        }
+      },
+      {
+        "pair": 3,
+        "baseline": {
+          "elapsed_ms": 2355,
+          "input_tokens": 477,
+          "output_tokens": 82,
+          "defects": 1
+        },
+        "candidate": {
+          "elapsed_ms": 7498,
+          "input_tokens": 1716,
+          "output_tokens": 130,
+          "defects": 0
+        }
+      },
+      {
+        "pair": 4,
+        "baseline": {
+          "elapsed_ms": 1922,
+          "input_tokens": 470,
+          "output_tokens": 76,
+          "defects": 0
+        },
+        "candidate": {
+          "elapsed_ms": 7475,
+          "input_tokens": 1683,
+          "output_tokens": 123,
+          "defects": 0
+        }
+      }
+    ]
+  }
+}
