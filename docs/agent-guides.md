@@ -486,3 +486,7 @@ Lucent's repository gained AGENTS.md, CONTRIBUTING.md, SECURITY.md and a code of
 ### Hive 3.21.0 and Lucent 0.3.0, 2026-12-01
 
 Reviewed [Hive 3.21.0](https://github.com/ChefTaco/hive/releases/tag/v3.21.0), tag `v3.21.0`, commit `b214af14a24f3d619c56d5def8086609973950e5`, and regenerated the history from 66 signature-verified suite manifests. Updated the Hive, Magnus, Ardent, Lucent and HiveXUI guides from their tagged changelogs and the suite upgrade notes. The four product security rebuilds and the ingress update follow the owning changelogs and the signed pins. This release adds no data migration boundary.
+
+### Signed suite 3.21.3, 2026-12-02
+
+Verified the manifest series through 3.21.3 and reviewed the tagged sources for the changed product pins. Updated the install references, unpublished 3.21.2 record and host-agent post-upgrade instructions. The developer starter is pinned separately to its tested Git revision.

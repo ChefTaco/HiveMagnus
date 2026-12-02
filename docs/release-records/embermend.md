@@ -95,3 +95,5 @@ which Embermend a Hive release pins. The
 is unchanged between `v0.6.1` and `v0.7.0` and was not reviewed again;
 production access stays scoped assessment with mutation policies disabled. No
 installation command was run for this update.
+
+Release update, 2026-12-01: [Hive 3.21.0](https://github.com/ChefTaco/hive/releases/tag/v3.21.0) pins [Embermend 0.7.1](https://github.com/ChefTaco/Embermend/releases/tag/v0.7.1), commit `64cf2fce4020d4f7b4546e324e1a2f47ea7d179b`. The API, worker and scanner use rebuilt images that ship cross-spawn 7.1.2. No database migration or settings change is needed. See the [changelog](https://github.com/ChefTaco/Embermend/blob/v0.7.1/CHANGELOG.md). This documentation review ran no installation commands.
