@@ -128,3 +128,5 @@ The ecosystem products, HiveCommon and Proser use Apache-2.0; canvas-word's fork
 Read the [upgrade-brief workflow study](/workflow-study.md) for the seeded correction, four matched comparisons and their time, token and defect counts.
 
 For a model connection failure, verify the endpoint’s `/v1/models` response, the exact model ID, any required endpoint key, and support for tool calls. Keep setup time separate from the first successful task.
+
+The current starter source is [Ardent at 7e92996c94cc](https://github.com/ChefTaco/Ardent/tree/7e92996c94ccb9c97815176207d3fbe892f1f0dd/client/examples/upgrade-brief). To make a visible second revision, request two-space JSON indentation while keeping the same six fields, then compare the artifact digests and grades.

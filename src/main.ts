@@ -36,7 +36,7 @@ if (!app) throw new Error("Missing app root");
 const brand = `<span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>Hive<span class="brand-colon">:</span>Magnus</span>`;
 const commandBox = (label: string, modifier = "") =>
   `<div class="command${modifier}"><span class="command-prompt" aria-hidden="true">$</span><pre tabindex="0" aria-label="${label}"><code>${escapeHtml(installCommand)}</code></pre><button type="button" data-copy-text="${escapeHtml(installCommand)}" aria-label="Copy the install command">${icon("copy")}<span>Copy</span></button></div>`;
-const starterRevision = "15e300fc00cea4795f30e03444214a3d7e69cb15";
+const starterRevision = "7e92996c94ccb9c97815176207d3fbe892f1f0dd";
 const starterPath = "client/examples/upgrade-brief";
 const starterCommand = [
   "git clone https://github.com/ChefTaco/Ardent.git",
@@ -156,7 +156,7 @@ app.innerHTML = `
         <a class="text-link" href="https://github.com/ChefTaco/Ardent/tree/${starterRevision}/${starterPath}">Open the starter source ${icon("external")}</a></div>
         <div class="starter-code"><div class="starter-toolbar"><span>Local terminal</span><button type="button" data-copy-text="${escapeHtml(starterCommand)}" aria-label="Copy the agent quickstart">Copy commands</button></div>
         <pre tabindex="0" aria-label="Agent quickstart commands"><code>${escapeHtml(starterCommand)}</code></pre></div>
-        <div class="starter-next" id="improve-agent"><h3>Improve an agent</h3><p>Edit <code>${starterPath}/rule.txt</code> and repeat the final three commands. Compare the two briefs and their rubric results. The run directory also holds the task ID, artifact digest, and model attempts.</p>
+        <div class="starter-next" id="improve-agent"><h3>Improve an agent</h3><p>Edit <code>${starterPath}/rule.txt</code> and ask for two-space indentation with the same six fields. Repeat the final three commands and compare the two briefs and their rubric results. The run directory also holds the task ID, artifact digest, and model attempts.</p>
         <p>The reviewer caught a seeded prerequisite error. On four held-out comparisons, solo tied twice and won twice. <a href="/workflow-study.md">Read the cases, timing and token results</a>.</p>
         <a class="text-link" href="/guides/ardent-studio.md">Review work in Studio ${icon("arrow")}</a></div>
       </article>
