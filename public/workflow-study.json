@@ -626,5 +626,82 @@
         "completionTokens": 43
       }
     ]
+  },
+  "release_repeat": {
+    "suite": "3.22.0",
+    "runtime": "3.9.0",
+    "studio": "0.12.0",
+    "magnus": "4.4.0",
+    "scope": "Two synthetic held-out packets, each repeated twice on one model. No human participants. Elapsed time includes polling.",
+    "verified_turns": 16,
+    "coverage": {
+      "planned": 4,
+      "fully_scored": 4,
+      "candidate_wins": 2,
+      "candidate_regressions": 0,
+      "ties": 2
+    },
+    "pairs": [
+      {
+        "pair": 1,
+        "baseline": {
+          "elapsed_ms": 20200,
+          "input_tokens": 477,
+          "output_tokens": 82,
+          "defects": 1
+        },
+        "candidate": {
+          "elapsed_ms": 7531,
+          "input_tokens": 1716,
+          "output_tokens": 130,
+          "defects": 0
+        }
+      },
+      {
+        "pair": 2,
+        "baseline": {
+          "elapsed_ms": 2327,
+          "input_tokens": 470,
+          "output_tokens": 76,
+          "defects": 0
+        },
+        "candidate": {
+          "elapsed_ms": 7494,
+          "input_tokens": 1683,
+          "output_tokens": 123,
+          "defects": 0
+        }
+      },
+      {
+        "pair": 3,
+        "baseline": {
+          "elapsed_ms": 2355,
+          "input_tokens": 477,
+          "output_tokens": 82,
+          "defects": 1
+        },
+        "candidate": {
+          "elapsed_ms": 7498,
+          "input_tokens": 1716,
+          "output_tokens": 130,
+          "defects": 0
+        }
+      },
+      {
+        "pair": 4,
+        "baseline": {
+          "elapsed_ms": 1922,
+          "input_tokens": 470,
+          "output_tokens": 76,
+          "defects": 0
+        },
+        "candidate": {
+          "elapsed_ms": 7475,
+          "input_tokens": 1683,
+          "output_tokens": 123,
+          "defects": 0
+        }
+      }
+    ]
   }
 }

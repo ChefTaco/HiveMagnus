@@ -490,3 +490,7 @@ Reviewed [Hive 3.21.0](https://github.com/ChefTaco/hive/releases/tag/v3.21.0), t
 ### Signed suite 3.21.3, 2026-12-02
 
 Verified the manifest series through 3.21.3 and reviewed the tagged sources for the changed product pins. Updated the install references, unpublished 3.21.2 record and host-agent post-upgrade instructions. The developer starter is pinned separately to its tested Git revision.
+
+### Signed suite 3.22.0, 2026-12-02
+
+Verified the signed suite manifest, published runtime, Studio contract and console image. The released starter produced two distinct, rubric-passing briefs after a rule edit. Updated install references and the Studio schema 17 rollback instructions.

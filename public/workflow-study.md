@@ -44,3 +44,16 @@ The reviewer arm tied twice and regressed twice. It removed no final defects rel
 The retained first scoring protocol treated a fenced JSON object as six missing fields. These figures use protocol 2, which grades recoverable content separately from the formatting violation.
 
 Download the [machine-readable measurements](./workflow-study.json) for the frozen definition digests, per-call token usage, field grades and paired differences.
+
+## Repeat on Hive 3.22.0
+
+On the released stack, the solo producer returned correct content in all four trials. Two answers failed the bare-JSON formatting check. The reviewer workflow produced correctly formatted answers in both of those trials and tied on the other two. Studio verified execution receipts for all 16 managed turns.
+
+| Across four matched pairs | Solo producer | Producer and reviewer |
+| --- | ---: | ---: |
+| Elapsed time, including polling | 26.804 s | 29.998 s |
+| Input tokens | 1,894 | 6,798 |
+| Output tokens | 316 | 506 |
+| Final formatting defects | 2 | 0 |
+
+The release repeat and the original study favored different workflows on formatting. Both used two distinct held-out packets and one model. The [paired measurements](./workflow-study.json) retain both runs.

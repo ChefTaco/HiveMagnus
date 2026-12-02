@@ -2,7 +2,11 @@
 
 > A headless TypeScript agent runtime with durable tasks, typed tools, scheduled jobs, A2A and a journal of every task. It runs standalone or under Magnus management, with bundled Emberfold context fitting.
 
-[Agent index](https://hivemagnus.com/llms.txt) · [Repository](https://github.com/ChefTaco/Ardent) · [Tag 3.8.4](https://github.com/ChefTaco/Ardent/tree/v3.8.4) · [Tag 3.8.2](https://github.com/ChefTaco/Ardent/tree/v3.8.2) · [Tag 3.8.1](https://github.com/ChefTaco/Ardent/tree/v3.8.1) · [Tag 3.8.0](https://github.com/ChefTaco/Ardent/tree/v3.8.0) · [Tag 3.7.0](https://github.com/ChefTaco/Ardent/tree/v3.7.0) · [Release 3.6.0](https://github.com/ChefTaco/Ardent/releases/tag/v3.6.0) · [Release 3.5.1](https://github.com/ChefTaco/Ardent/releases/tag/v3.5.1) · [Release 3.5.0](https://github.com/ChefTaco/Ardent/releases/tag/v3.5.0) · [Release 3.4.0](https://github.com/ChefTaco/Ardent/releases/tag/v3.4.0) · [Release 3.3.0](https://github.com/ChefTaco/Ardent/releases/tag/v3.3.0) · [Tag 3.2.1](https://github.com/ChefTaco/Ardent/releases/tag/v3.2.1) · [Release 3.2.0](https://github.com/ChefTaco/Ardent/releases/tag/v3.2.0) · [npm package](https://www.npmjs.com/package/@hivemagnus/ardent) · [README](https://github.com/ChefTaco/Ardent/blob/v3.8.4/README.md) · [Guides](https://github.com/ChefTaco/Ardent/tree/v3.8.4/docs) · [Client](https://github.com/ChefTaco/Ardent/blob/v3.8.4/client/README.md) · [Lucent guide](https://hivemagnus.com/guides/lucent.md)
+[Agent index](https://hivemagnus.com/llms.txt) · [Repository](https://github.com/ChefTaco/Ardent) · [Tag 3.9.0](https://github.com/ChefTaco/Ardent/tree/v3.9.0) · [Tag 3.8.2](https://github.com/ChefTaco/Ardent/tree/v3.8.2) · [Tag 3.8.1](https://github.com/ChefTaco/Ardent/tree/v3.8.1) · [Tag 3.8.0](https://github.com/ChefTaco/Ardent/tree/v3.8.0) · [Tag 3.7.0](https://github.com/ChefTaco/Ardent/tree/v3.7.0) · [Release 3.6.0](https://github.com/ChefTaco/Ardent/releases/tag/v3.6.0) · [Release 3.5.1](https://github.com/ChefTaco/Ardent/releases/tag/v3.5.1) · [Release 3.5.0](https://github.com/ChefTaco/Ardent/releases/tag/v3.5.0) · [Release 3.4.0](https://github.com/ChefTaco/Ardent/releases/tag/v3.4.0) · [Release 3.3.0](https://github.com/ChefTaco/Ardent/releases/tag/v3.3.0) · [Tag 3.2.1](https://github.com/ChefTaco/Ardent/releases/tag/v3.2.1) · [Release 3.2.0](https://github.com/ChefTaco/Ardent/releases/tag/v3.2.0) · [npm package](https://www.npmjs.com/package/@hivemagnus/ardent) · [README](https://github.com/ChefTaco/Ardent/blob/v3.9.0/README.md) · [Guides](https://github.com/ChefTaco/Ardent/tree/v3.9.0/docs) · [Client](https://github.com/ChefTaco/Ardent/blob/v3.9.0/client/README.md) · [Lucent guide](https://hivemagnus.com/guides/lucent.md)
+
+## New in 3.9.0
+
+Run the editable upgrade-brief starter, inspect fitted source evidence and request an isolated variation with fixed sampling and explicit time and token budgets.
 
 ## Responsibility
 
@@ -29,7 +33,7 @@ Ardent imports the pinned `@hivemagnus/emberfold` library for context fitting an
 
 Ardent 3.8.4 adds the commented `providers.llamacpp.thinking: false` option to the profile template.
 
-Lucent declares plugin capability version 2 and needs Ardent 3.8.0 or later in the 3.x line (its package's peer is `@hivemagnus/ardent` `^3.8.0`): it uses the versioned capabilities, model-boundary observations on both backends, the `regulate` hook, plugin-scheduled jobs, `plugins_config.lucent`, direct-task completion and private-memory projection. See [Plugins](https://github.com/ChefTaco/Ardent/blob/v3.8.4/docs/plugins.md#capability-version-2), [plugin settings](https://github.com/ChefTaco/Ardent/blob/v3.8.4/docs/plugins.md#plugin-settings), [configuration](https://github.com/ChefTaco/Ardent/blob/v3.8.4/docs/configuration.md#configuration), [journal quiescence](https://github.com/ChefTaco/Ardent/blob/v3.8.4/docs/operations.md#journal-quiescence) and the [Lucent guide](https://hivemagnus.com/guides/lucent.md).
+Lucent declares plugin capability version 2 and needs Ardent 3.8.0 or later in the 3.x line (its package's peer is `@hivemagnus/ardent` `^3.8.0`): it uses the versioned capabilities, model-boundary observations on both backends, the `regulate` hook, plugin-scheduled jobs, `plugins_config.lucent`, direct-task completion and private-memory projection. See [Plugins](https://github.com/ChefTaco/Ardent/blob/v3.9.0/docs/plugins.md#capability-version-2), [plugin settings](https://github.com/ChefTaco/Ardent/blob/v3.9.0/docs/plugins.md#plugin-settings), [configuration](https://github.com/ChefTaco/Ardent/blob/v3.9.0/docs/configuration.md#configuration), [journal quiescence](https://github.com/ChefTaco/Ardent/blob/v3.9.0/docs/operations.md#journal-quiescence) and the [Lucent guide](https://hivemagnus.com/guides/lucent.md).
 
 ## New in 3.3.0 to 3.6.0
 
@@ -96,24 +100,24 @@ Ardent 3.0 replaced `better-sqlite3` with the pinned Node-API SQLite driver. Pro
 
 ## Full instructions
 
-- [Overview, installation and security model](https://github.com/ChefTaco/Ardent/blob/v3.8.4/README.md)
-- [Configuration: models, tools, memory, channels, A2A and jobs](https://github.com/ChefTaco/Ardent/blob/v3.8.4/docs/configuration.md)
-- [Management API](https://github.com/ChefTaco/Ardent/blob/v3.8.4/docs/management-api.md)
-- [Team missions and artifacts](https://github.com/ChefTaco/Ardent/blob/v3.8.4/docs/missions-and-artifacts.md)
-- [Execution recovery](https://github.com/ChefTaco/Ardent/blob/v3.8.4/docs/recovery.md)
-- [Plugins, capability version 2 and plugin settings](https://github.com/ChefTaco/Ardent/blob/v3.8.4/docs/plugins.md)
-- [Operations: backup, retention and journal quiescence](https://github.com/ChefTaco/Ardent/blob/v3.8.4/docs/operations.md)
-- [OpenAPI contract](https://github.com/ChefTaco/Ardent/blob/v3.8.4/openapi/ardent.json)
-- [Remote client `@hivemagnus/ardent-client`](https://github.com/ChefTaco/Ardent/blob/v3.8.4/client/README.md)
-- [Changelog](https://github.com/ChefTaco/Ardent/blob/v3.8.4/CHANGELOG.md)
+- [Overview, installation and security model](https://github.com/ChefTaco/Ardent/blob/v3.9.0/README.md)
+- [Configuration: models, tools, memory, channels, A2A and jobs](https://github.com/ChefTaco/Ardent/blob/v3.9.0/docs/configuration.md)
+- [Management API](https://github.com/ChefTaco/Ardent/blob/v3.9.0/docs/management-api.md)
+- [Team missions and artifacts](https://github.com/ChefTaco/Ardent/blob/v3.9.0/docs/missions-and-artifacts.md)
+- [Execution recovery](https://github.com/ChefTaco/Ardent/blob/v3.9.0/docs/recovery.md)
+- [Plugins, capability version 2 and plugin settings](https://github.com/ChefTaco/Ardent/blob/v3.9.0/docs/plugins.md)
+- [Operations: backup, retention and journal quiescence](https://github.com/ChefTaco/Ardent/blob/v3.9.0/docs/operations.md)
+- [OpenAPI contract](https://github.com/ChefTaco/Ardent/blob/v3.9.0/openapi/ardent.json)
+- [Remote client `@hivemagnus/ardent-client`](https://github.com/ChefTaco/Ardent/blob/v3.9.0/client/README.md)
+- [Changelog](https://github.com/ChefTaco/Ardent/blob/v3.9.0/CHANGELOG.md)
 - [Managing Ardent with Magnus](https://github.com/ChefTaco/magnus/blob/v4.2.3/docs/ARDENT.md)
 - [Hive: create an Ardent assistant](https://github.com/ChefTaco/hive/blob/v{{hm.suite}}/deployment/FULL.md#create-an-ardent-assistant)
-- [Repository instructions](https://github.com/ChefTaco/Ardent/blob/v3.8.4/AGENTS.md)
+- [Repository instructions](https://github.com/ChefTaco/Ardent/blob/v3.9.0/AGENTS.md)
 
 ## Source review
 
 Reviewed 2026-11-12 against tag `v3.1.2`, commit `58c4b35034ea20a3400f04e9f131012cba4df471`: [README](https://github.com/ChefTaco/Ardent/blob/v3.1.2/README.md), [changelog](https://github.com/ChefTaco/Ardent/blob/v3.1.2/CHANGELOG.md) and [package manifest](https://github.com/ChefTaco/Ardent/blob/v3.1.2/package.json). npm resolves `@hivemagnus/ardent` to `3.1.2` as `latest`. Suite management was reviewed again on 2026-11-13 against Hive `v3.7.0` [Magnus host agents](https://github.com/ChefTaco/hive/blob/v3.7.0/deployment/FULL.md#magnus-host-agents) and [installation guide](https://github.com/ChefTaco/hive/blob/v3.7.0/deployment/QUICKSTART.md#8-upgrade), and Magnus `v2.9.1`, whose host-agent lock pins Ardent `3.1.2`. No installation command was run against an operational environment. License: Apache-2.0.
 
-Release update, 2026-12-01: [Hive 3.21.0](https://github.com/ChefTaco/hive/releases/tag/v3.21.0) pins [Ardent 3.8.4](https://github.com/ChefTaco/Ardent/releases/tag/v3.8.4), commit `6f11b8052e13eb9fa8d4794730e3608e13e1afc0`. The Magnus 4.3.0 host agent stages this version. The profile template now shows the existing llama.cpp thinking option. See the [changelog](https://github.com/ChefTaco/Ardent/blob/v3.8.4/CHANGELOG.md). This documentation review ran no installation commands.
+Release update, 2026-12-02: [Hive 3.22.0](https://github.com/ChefTaco/hive/releases/tag/v3.22.0). Run the editable upgrade-brief starter, inspect fitted source evidence and request an isolated variation with fixed sampling and explicit time and token budgets. [Tagged release notes](https://github.com/ChefTaco/Ardent/blob/v3.9.0/CHANGELOG.md)
 
 Earlier release records for this guide are kept in the site repository's [ardent release records](https://github.com/ChefTaco/HiveMagnus/blob/main/docs/release-records/ardent.md); what each Ardent release changed is in its [changelog](https://github.com/ChefTaco/Ardent/blob/main/CHANGELOG.md).

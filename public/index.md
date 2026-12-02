@@ -129,4 +129,4 @@ Read the [upgrade-brief workflow study](/workflow-study.md) for the seeded corre
 
 For a model connection failure, verify the endpoint’s `/v1/models` response, the exact model ID, any required endpoint key, and support for tool calls. Keep setup time separate from the first successful task.
 
-The current starter source is [Ardent at 7e92996c94cc](https://github.com/ChefTaco/Ardent/tree/7e92996c94ccb9c97815176207d3fbe892f1f0dd/client/examples/upgrade-brief). To make a visible second revision, request two-space JSON indentation while keeping the same six fields, then compare the artifact digests and grades.
+The released starter source is [Ardent 3.9.0](https://github.com/ChefTaco/Ardent/tree/a8767c6d5a5ec0dd5bdd6e34921059039452159c/client/examples/upgrade-brief). To make a visible second revision, request two-space JSON indentation while keeping the same six fields, then compare the artifact digests and grades.

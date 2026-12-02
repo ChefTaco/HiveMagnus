@@ -2,7 +2,11 @@
 
 > Team projects for Ardent agents: team assignment, the conversation room, deliverable review and the Cognitive Lab for agents that run Lucent, as the Studio section of HiveXUI.
 
-[Agent index](https://hivemagnus.com/llms.txt) · [Repository](https://github.com/ChefTaco/ArdentStudio) · [Release 0.11.1](https://github.com/ChefTaco/ArdentStudio/releases/tag/v0.11.1) · [Release 0.10.0](https://github.com/ChefTaco/ArdentStudio/releases/tag/v0.10.0) · [Release 0.9.0](https://github.com/ChefTaco/ArdentStudio/releases/tag/v0.9.0) · [Release 0.8.0](https://github.com/ChefTaco/ArdentStudio/releases/tag/v0.8.0) · [Release 0.7.0](https://github.com/ChefTaco/ArdentStudio/releases/tag/v0.7.0) · [Release 0.6.1](https://github.com/ChefTaco/ArdentStudio/releases/tag/v0.6.1) · [Release 0.6.0](https://github.com/ChefTaco/ArdentStudio/releases/tag/v0.6.0) · [Release 0.5.1](https://github.com/ChefTaco/ArdentStudio/releases/tag/v0.5.1) · [npm package](https://www.npmjs.com/package/@hivemagnus/ardent-studio) · [README](https://github.com/ChefTaco/ArdentStudio/blob/v0.11.1/README.md) · [Lucent guide](https://hivemagnus.com/guides/lucent.md)
+[Agent index](https://hivemagnus.com/llms.txt) · [Repository](https://github.com/ChefTaco/ArdentStudio) · [Release 0.12.0](https://github.com/ChefTaco/ArdentStudio/releases/tag/v0.12.0) · [Release 0.10.0](https://github.com/ChefTaco/ArdentStudio/releases/tag/v0.10.0) · [Release 0.9.0](https://github.com/ChefTaco/ArdentStudio/releases/tag/v0.9.0) · [Release 0.8.0](https://github.com/ChefTaco/ArdentStudio/releases/tag/v0.8.0) · [Release 0.7.0](https://github.com/ChefTaco/ArdentStudio/releases/tag/v0.7.0) · [Release 0.6.1](https://github.com/ChefTaco/ArdentStudio/releases/tag/v0.6.1) · [Release 0.6.0](https://github.com/ChefTaco/ArdentStudio/releases/tag/v0.6.0) · [Release 0.5.1](https://github.com/ChefTaco/ArdentStudio/releases/tag/v0.5.1) · [npm package](https://www.npmjs.com/package/@hivemagnus/ardent-studio) · [README](https://github.com/ChefTaco/ArdentStudio/blob/v0.12.0/README.md) · [Lucent guide](https://hivemagnus.com/guides/lucent.md)
+
+## New in 0.12.0
+
+Save regression cases, compare matched runs, record blinded grades and promote the reviewed definition to a canary. The suite rehearses migrations 13–17 before applying them to the stopped store.
 
 ## Responsibility
 
@@ -25,7 +29,7 @@ Each product keeps its own records. Studio owns projects, templates, team revisi
 - **Studies (0.10.0 and 0.11.0).** `GET /agents/:ref/cognition` says whether the profile advertises Lucent. Studies run as ordinary Ardent tasks through Magnus: `POST …/cognition/runs` (and `…/cancel`) with `study` `evidence-selection/1`, `future-effective/1` or, from 0.11.0, `evidence-selection/2` (Lucent's current suite id; `evidence-selection/1` still works) and `evidence-selection/calibrate` (Lucent's calibration run), and `GET …/cognition/runs/:runId` reads their `lucent_*` events. From 0.10.0 operators can also save matched comparison reports to a project and select a reviewed Lucent package when deploying a definition (**Create agent from definition**).
 - **A copy of the relay contract (0.11.0).** Studio keeps its own copy of Magnus's Lucent relay routes and schemas, identical to Magnus's, because the `@hivemagnus/magnus-contracts` release that holds them was not published when 0.11.0 was made; a later release replaces the copy, with nothing to do when upgrading.
 
-Neither release changes a setting. See the [changelog](https://github.com/ChefTaco/ArdentStudio/blob/v0.11.1/CHANGELOG.md), the Agents section of the [API reference](https://github.com/ChefTaco/ArdentStudio/blob/v0.11.1/docs/API.md#agents), Magnus's [Lucent operator routes](https://github.com/ChefTaco/magnus/blob/v4.2.3/docs/ARDENT.md#lucent-operator-routes-studio-7) and the [Lucent guide](https://hivemagnus.com/guides/lucent.md).
+Neither release changes a setting. See the [changelog](https://github.com/ChefTaco/ArdentStudio/blob/v0.12.0/CHANGELOG.md), the Agents section of the [API reference](https://github.com/ChefTaco/ArdentStudio/blob/v0.12.0/docs/API.md#agents), Magnus's [Lucent operator routes](https://github.com/ChefTaco/magnus/blob/v4.2.3/docs/ARDENT.md#lucent-operator-routes-studio-7) and the [Lucent guide](https://hivemagnus.com/guides/lucent.md).
 
 ## New in 0.6 to 0.9
 
@@ -76,7 +80,11 @@ Expected result: fresh setup registers the HiveXUI browser client for Studio, li
 
 Sign in to HiveXUI and open **Studio**; it appears only when Studio is installed. Create at least one Ardent agent in **Magnus > Ardent** first, for example with **New Agent**. From Hive 3.17.0, `./hive.sh add ardentstudio --config installation.json` adds Studio to an existing installation that has Magnus (the component or an external Magnus) and HiveMem, configured as fresh setup would have configured it; with an external Magnus it writes Studio's service link to the owner-only `config/.additions/ardentstudio/external-magnus.env`, to merge into that Magnus's environment before restarting it. With Studio installed and HiveXUI {{hm.version:hivexui}}, **Studio > Cognitive Lab** shows, for one agent, its Lucent mode, beliefs and lineages, study scores, the safety review queue, mode change and policy rollback, and belief challenges; without Studio 0.11.0 or a Magnus that relays Lucent, the Lab says which upgrade it needs.
 
-**Upgrading to 0.10 and 0.11.** Neither release migrates data or changes a setting. In a Hive installation, 3.19.1 pins 0.10.0 and 3.20.0 and later pin 0.11.0, and the upgrade from 3.18.0 or later needs no `--allow-migrations`. Install the target release's Magnus host agent first: the Cognitive Lab's operator parts need the node agent at `studio` level 7, which the agent of Magnus 4.2.0 and later reports, on the nodes that host Lucent profiles; older agents keep working otherwise. With an external Magnus, update that Magnus and its node agents separately. See Hive's [Suite 3.20.0](https://github.com/ChefTaco/hive/blob/v{{hm.suite}}/UPGRADING.md#suite-3200-the-cognitive-lab) and [Suite 3.19.1](https://github.com/ChefTaco/hive/blob/v{{hm.suite}}/UPGRADING.md#suite-3191-lucent-in-new-agent).
+If Studio says **Ardent agents could not be checked** and mentions a linked Magnus account, sign in again with the intended account. If the message persists, have the Magnus administrator check that exactly one human account link matches the Oathweave issuer and subject, and that the session has a Magnus permission allowed by that link. Include the request ID when reporting a recurrence. [Magnus account linking](https://github.com/ChefTaco/magnus/blob/v4.4.0/docs/console-api.md#authentication)
+
+**Upgrading from 0.11.x to 0.12.0.** Back up the Studio database and its blobs. With the signed Hive suite, approve the migration using `--allow-migrations`. Returning to 0.11.x requires restoring the matching pre-upgrade backup. [Hive upgrade instructions](https://github.com/ChefTaco/hive/blob/v{{hm.suite}}/UPGRADING.md#suite-3220-reviewed-agent-workflows-and-studio-schema-17)
+
+**Upgrading to 0.10 and 0.11.** Neither release migrates data or changes a setting. In a Hive installation, 3.19.1 pins 0.10.0 and 3.20.0 pins 0.11.0, and the upgrade from 3.18.0 or later needs no `--allow-migrations`. Install the target release's Magnus host agent first: the Cognitive Lab's operator parts need the node agent at `studio` level 7, which the agent of Magnus 4.2.0 and later reports, on the nodes that host Lucent profiles; older agents keep working otherwise. With an external Magnus, update that Magnus and its node agents separately. See Hive's [Suite 3.20.0](https://github.com/ChefTaco/hive/blob/v{{hm.suite}}/UPGRADING.md#suite-3200-the-cognitive-lab) and [Suite 3.19.1](https://github.com/ChefTaco/hive/blob/v{{hm.suite}}/UPGRADING.md#suite-3191-lucent-in-new-agent).
 
 **Upgrading to 0.9.** 0.9.0 has no migration and no other settings change, and going back to 0.8.0 is safe. Point `ARDENT_STUDIO_OATHWEAVE_TOKEN_URL` at Oathweave's HTTPS token endpoint first; a Hive installation already writes one. A collector that matched an audit action with a hyphen inside a segment, such as `template.import-definition`, should match the underscore form, and one that stops at an empty page should read on while `nextCursor` is not null. In a Hive installation, 3.16.0 pins 0.9.0 and the upgrade from 3.15.3 needs no `--allow-migrations`; 0.9.0 works with a Magnus 3.5.x fleet. See Hive's [Suite 3.16.0](https://github.com/ChefTaco/hive/blob/v{{hm.suite}}/UPGRADING.md#suite-3160-hivecommon-011-across-the-suite).
 
@@ -102,19 +110,19 @@ Expected result: the service listens on `127.0.0.1:8097` by default and serves i
 
 ## Full instructions
 
-- [Configuration, architecture and API](https://github.com/ChefTaco/ArdentStudio/blob/v0.11.1/README.md)
-- [API reference](https://github.com/ChefTaco/ArdentStudio/blob/v0.11.1/docs/API.md)
-- [Conductor](https://github.com/ChefTaco/ArdentStudio/blob/v0.11.1/docs/CONDUCTOR.md)
-- [Oathweave account links](https://github.com/ChefTaco/ArdentStudio/blob/v0.11.1/docs/OATHWEAVE.md)
-- [Operations and backups](https://github.com/ChefTaco/ArdentStudio/blob/v0.11.1/docs/OPERATIONS.md)
+- [Configuration, architecture and API](https://github.com/ChefTaco/ArdentStudio/blob/v0.12.0/README.md)
+- [API reference](https://github.com/ChefTaco/ArdentStudio/blob/v0.12.0/docs/API.md)
+- [Conductor](https://github.com/ChefTaco/ArdentStudio/blob/v0.12.0/docs/CONDUCTOR.md)
+- [Oathweave account links](https://github.com/ChefTaco/ArdentStudio/blob/v0.12.0/docs/OATHWEAVE.md)
+- [Operations and backups](https://github.com/ChefTaco/ArdentStudio/blob/v0.12.0/docs/OPERATIONS.md)
 - [Magnus: Lucent operator routes](https://github.com/ChefTaco/magnus/blob/v4.2.3/docs/ARDENT.md#lucent-operator-routes-studio-7)
 - [Hive full profile: Ardent Project Studio](https://github.com/ChefTaco/hive/blob/v{{hm.suite}}/deployment/FULL.md#ardent-project-studio)
-- [Repository instructions](https://github.com/ChefTaco/ArdentStudio/blob/v0.11.1/AGENTS.md)
+- [Repository instructions](https://github.com/ChefTaco/ArdentStudio/blob/v0.12.0/AGENTS.md)
 
 ## Source review
 
 Reviewed 2026-11-12 against tag `v0.2.0`, commit `7f1279f2726ad9665c1de24eb5168d98548bb8a1`, the version Hive `v3.1.1` pins: [README](https://github.com/ChefTaco/ArdentStudio/blob/v0.2.0/README.md) and [changelog](https://github.com/ChefTaco/ArdentStudio/blob/v0.2.0/CHANGELOG.md), with the Hive [full-profile guide](https://github.com/ChefTaco/hive/blob/v3.1.1/deployment/FULL.md#ardent-project-studio) and `releases/3.1.1.json`. The later `v0.2.1` security patch requires the patched Node.js lines and updates Hono; its README changes only the Node.js requirement. No installation command was run against an operational environment. License: Apache-2.0.
 
-Release update, 2026-12-02: [Hive 3.21.3](https://github.com/ChefTaco/hive/releases/tag/v3.21.3) pins ArdentStudio 0.11.1. The product image includes OpenSSL 4.0.4. Upgrading from 0.11.0 requires no data migration. [Tagged changelog](https://github.com/ChefTaco/ArdentStudio/blob/v0.11.1/CHANGELOG.md)
+Release update, 2026-12-02: [Hive 3.22.0](https://github.com/ChefTaco/hive/releases/tag/v3.22.0). Save regression cases, compare matched runs, record blinded grades and promote the reviewed definition to a canary. The suite rehearses migrations 13–17 before applying them to the stopped store. [Tagged release notes](https://github.com/ChefTaco/ArdentStudio/blob/v0.12.0/CHANGELOG.md)
 
 Earlier release records for this guide are kept in the site repository's [ardent-studio release records](https://github.com/ChefTaco/HiveMagnus/blob/main/docs/release-records/ardent-studio.md); what each Ardent Project Studio release changed is in its [changelog](https://github.com/ChefTaco/ArdentStudio/blob/main/CHANGELOG.md).
