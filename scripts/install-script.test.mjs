@@ -1,44 +1,111 @@
 // Tests of public/install.sh, the bootstrap behind `curl -fsSL https://hivemagnus.com/install.sh | bash`.
-// git, uname and the launcher are stubs in a temporary directory: nothing is downloaded or installed.
+// The Hive repository is a local Git repository with Ed25519-signed synthetic releases, reached
+// through stub git and curl commands: nothing is downloaded or installed. The script under test
+// is the published one with its pinned publisher key replaced by the fixture's.
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { test } from "node:test";
+import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 const script = fileURLToPath(new URL("../public/install.sh", import.meta.url));
 const source = readFileSync(script, "utf8");
 const repository = "https://github.com/ChefTaco/hive.git";
+const index = "https://api.github.com/repos/ChefTaco/hive/releases/latest";
+const realGit = execFileSync("bash", ["-c", "command -v git"], { encoding: "utf8" }).trim();
+const sha256 = value => createHash("sha256").update(value).digest("hex");
+const sh = (command, args, options = {}) => execFileSync(command, args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...options });
 
-/** A sandbox with stub commands first on PATH. `git clone` writes a launcher that prints its arguments. */
-function sandbox({ system = "Linux", machine = "x86_64", origin = repository, dirty = "" } = {}) {
+// ---- One synthetic Hive repository for every test. ----
+const fixture = mkdtempSync(join(tmpdir(), "hm-install-fixture-"));
+after(() => rmSync(fixture, { recursive: true, force: true }));
+const remote = join(fixture, "remote");
+const git = (...args) => sh(realGit, ["-C", remote, "-c", "user.name=Synthetic Test", "-c", "user.email=test@example.com", ...args]);
+const key = name => {
+  sh("openssl", ["genpkey", "-algorithm", "ED25519", "-out", join(fixture, `${name}.key`)]);
+  sh("openssl", ["pkey", "-in", join(fixture, `${name}.key`), "-pubout", "-out", join(fixture, `${name}.pub`)]);
+  return { private: join(fixture, `${name}.key`), public: readFileSync(join(fixture, `${name}.pub`), "utf8"), sha: sha256(sh("openssl", ["pkey", "-pubin", "-in", join(fixture, `${name}.pub`), "-outform", "DER"], { encoding: "buffer" })) };
+};
+const sign = (file, signer) => sh("openssl", ["pkeyutl", "-sign", "-inkey", signer.private, "-rawin", "-in", file, "-out", `${file}.sig`]);
+const publisher = key("publisher"), successor = key("successor"), stranger = key("stranger");
+mkdirSync(join(remote, "scripts", "suite"), { recursive: true });
+mkdirSync(join(remote, "releases"));
+mkdirSync(join(remote, "trust"));
+sh(realGit, ["init", "-q", remote]);
+writeFileSync(join(remote, "hive.sh"), '#!/usr/bin/env bash\nprintf "launcher:%s\\n" "$*"\nprintf "cwd:%s\\n" "$PWD"\nprintf "from:%s\\n" "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"\n');
+writeFileSync(join(remote, "scripts", "suite", "controller.sh"), "hive_runtime_files() {\n  printf '%s\\n' hive.sh \\\n    scripts/suite/controller.sh\n}\n");
+const controllerDigest = () => sha256(sh("bash", ["-c", "sha256sum --zero hive.sh scripts/suite/controller.sh"], { cwd: remote, encoding: "buffer" }));
+/** Commit and tag a release. `change` edits the tree after the manifest was signed. */
+function release(version, { signer = publisher, trust = signer, manifestOf = version, change } = {}) {
+  writeFileSync(join(remote, "trust", "publisher.pub"), trust.public);
+  const manifest = join(remote, "releases", `${version}.json`);
+  writeFileSync(manifest, `${JSON.stringify({ schema: 1, version: manifestOf, components: { example: { version } }, controllerSHA256: controllerDigest() }, null, 2)}\n`);
+  sign(manifest, signer);
+  change?.(manifest);
+  git("add", "-A");
+  git("commit", "-qm", `Synthetic ${version}`);
+  git("tag", `v${version}`);
+}
+/** A rotation statement in the shape Hive's publisher-key-rotation.sh writes, signed by `signer`. */
+function rotation(first, signer = publisher) {
+  mkdirSync(join(remote, "trust", "rotations"), { recursive: true });
+  const statement = join(remote, "trust", "rotations", "0001.json");
+  writeFileSync(statement, `${JSON.stringify({ schema: 1, kind: "hive-publisher-key-rotation", retiredKeySHA256: publisher.sha, nextKeySHA256: successor.sha, retiredKey: publisher.public, nextKey: successor.public, firstRelease: first }, null, 2)}\n`);
+  sign(statement, signer);
+}
+release("3.0.0");
+release("3.0.1");
+release("3.0.2", { change: () => writeFileSync(join(remote, "hive.sh"), '#!/usr/bin/env bash\necho "launcher:CHANGED AFTER SIGNING"\n') });
+git("checkout", "-q", "v3.0.1", "--", "hive.sh");
+release("3.0.3", { signer: stranger });
+release("3.0.4", { change: manifest => writeFileSync(manifest, readFileSync(manifest, "utf8").replace('"example"', '"another"')) });
+release("3.0.5", { change: manifest => { cpSync(join(remote, "releases", "3.0.1.json"), manifest); cpSync(join(remote, "releases", "3.0.1.json.sig"), `${manifest}.sig`); } });
+release("1.2.2");
+// A key rotation: from 3.1.0 the successor signs, vouched for by a statement the retired key signed.
+rotation("3.1.0");
+release("3.1.0", { signer: successor });
+release("3.0.9", { signer: successor });
+rotation("3.1.0", successor);
+release("3.1.1", { signer: successor });
+
+const pinned = /^(  local publisher=)[a-f0-9]{64}$/m;
+const underTest = source.replace(pinned, `$1${publisher.sha}`);
+
+/** A sandbox: its own home, stub commands first on PATH, and the script with the fixture's key pinned. */
+function sandbox(t, { system = "Linux", machine = "x86_64", latest = "3.0.1", api } = {}) {
   const root = mkdtempSync(join(tmpdir(), "hm-install-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
   const bin = join(root, "bin");
   mkdirSync(bin);
   const stub = (name, body) => { writeFileSync(join(bin, name), `#!/usr/bin/env bash\n${body}\n`); chmodSync(join(bin, name), 0o755); };
   stub("uname", `case "$1" in -s) echo ${system};; -m) echo ${machine};; esac`);
+  // Clones come from the fixture and keep the public origin; everything else is the real git.
   stub("git", `
-printf '%s\\n' "$*" >> "${root}/git.log"
-args=("$@")
-for ((i = 0; i < \${#args[@]}; i++)); do
-  case "\${args[i]}" in
-    clone) target=\${args[\${#args[@]}-1]}
-      mkdir -p "$target/.git"
-      printf '#!/usr/bin/env bash\\nprintf "launcher:%%s\\\\n" "$*"\\nprintf "cwd:%%s\\\\n" "$PWD"\\n' > "$target/hive.sh"
-      exit 0;;
-    get-url) echo "${origin}"; exit 0;;
-    status) printf '%s' "${dirty}"; exit 0;;
-    pull) exit \${GIT_PULL_STATUS:-0};;
-  esac
-done`);
-  const run = (args = [], env = {}, options = {}) => spawnSync("bash", [script, ...args], {
-    encoding: "utf8", cwd: root, input: "", ...options,
-    env: { PATH: `${bin}:/usr/bin:/bin`, HOME: join(root, "home"), ...env },
-  });
-  return { root, run, launcher: join(root, "home", ".local", "share", "hive", "launcher"), log: () => (existsSync(join(root, "git.log")) ? readFileSync(join(root, "git.log"), "utf8") : "") };
+if [[ " $* " == *" clone "* ]]; then
+  printf '%s\\n' "$*" >> "${root}/git.log"
+  target=\${*: -1}; tag=''; url=\${*: -2:1}
+  [[ "$url" == "${repository}" ]] || exit 97
+  while (($#)); do if [[ $1 == --branch ]]; then tag=$2; fi; shift; done
+  "${realGit}" -c core.hooksPath=/dev/null -c advice.detachedHead=false clone -q --no-hardlinks --branch "$tag" "${remote}" "$target" 2>/dev/null || exit 1
+  exec "${realGit}" -C "$target" remote set-url origin "${repository}"
+fi
+exec "${realGit}" "$@"`);
+  writeFileSync(join(root, "api.json"), api ?? JSON.stringify({ tag_name: `v${latest}`, draft: false, prerelease: false, body: 'Notes that quote \\"tag_name\\": \\"v9.9.9\\"' }, null, 2));
+  stub("curl", `printf '%s\\n' "$*" >> "${root}/curl.log"\n[[ "\${*: -1}" == "${index}" ]] || exit 96\n[[ -z "\${CURL_FAILS:-}" ]] || exit 22\ncat "${root}/api.json"`);
+  writeFileSync(join(root, "install.sh"), underTest);
+  const environment = env => ({ PATH: `${bin}:/usr/bin:/bin`, HOME: join(root, "home"), ...env });
+  const run = (args = [], env = {}) => spawnSync("bash", [join(root, "install.sh"), ...args], { encoding: "utf8", cwd: root, input: "", env: environment(env) });
+  const read = name => (existsSync(join(root, name)) ? readFileSync(join(root, name), "utf8") : "");
+  return { root, run, environment, releases: join(root, "home", ".local", "share", "hive", "releases"), clones: () => read("git.log"), lookups: () => read("curl.log") };
 }
+const refused = (result, message) => {
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stderr, message);
+  assert.doesNotMatch(result.stdout, /launcher:/, "a refused release was run");
+};
 
 test("the script parses and runs only from its last line", () => {
   assert.equal(spawnSync("bash", ["-n", script]).status, 0);
@@ -49,99 +116,168 @@ test("the script parses and runs only from its last line", () => {
   assert.deepEqual(outside, ["set -Eeuo pipefail", "umask 077", 'main "$@"; exit']);
 });
 
-test("it names only the Hive repository and the site", () => {
-  const urls = [...source.matchAll(/https?:\/\/[^\s"')]+/g)].map(match => match[0]);
-  for (const url of urls) assert.match(url, /^https:\/\/(github\.com\/ChefTaco\/(hive\.git|HiveMagnus\/blob\/main\/public\/install\.sh)|hivemagnus\.com\/(install\.sh|guides\/hive\.md))$/, url);
+test("it names only the Hive repository, its release index and the site", () => {
+  const urls = [...source.matchAll(/https?:\/\/[^\s"')]+/g)].map(match => match[0].replace(/\.$/, ""));
+  for (const url of urls) assert.match(url, /^https:\/\/(github\.com\/ChefTaco\/(hive\.git|HiveMagnus\/blob\/main\/public\/install\.sh)|api\.github\.com\/repos\/ChefTaco\/hive\/releases\/latest|hivemagnus\.com\/(install\.sh|guides\/hive\.md))$/, url);
+});
+
+test("it pins one publisher key and takes it from nowhere else", () => {
+  assert.equal(source.match(/local publisher=/g).length, 1);
+  assert.match(source, pinned);
+  assert.notEqual(underTest, source, "the fixture key was not pinned into the copy under test");
+  assert.doesNotMatch(source, /\$\{?[A-Z_]*PUBLISHER/, "the pinned key must not be read from the environment");
 });
 
 test("without a terminal, guided setup is refused before anything is fetched", t => {
-  const box = sandbox();
-  t.after(() => rmSync(box.root, { recursive: true, force: true }));
+  const box = sandbox(t);
   // setsid detaches the controlling terminal, so /dev/tty cannot be opened, as in a pipeline or a CI job.
-  const result = spawnSync("setsid", ["--wait", "bash", script], { encoding: "utf8", cwd: box.root, input: "", env: { PATH: `${join(box.root, "bin")}:/usr/bin:/bin`, HOME: join(box.root, "home") } });
+  const result = spawnSync("setsid", ["--wait", "bash", join(box.root, "install.sh")], { encoding: "utf8", cwd: box.root, input: "", env: box.environment() });
   assert.equal(result.status, 1);
   assert.match(result.stderr, /needs a terminal/);
-  assert.equal(box.log(), "");
+  assert.equal(box.clones() + box.lookups(), "");
 });
 
-test("explicit arguments run without a terminal, from the caller's directory", t => {
-  const box = sandbox();
-  t.after(() => rmSync(box.root, { recursive: true, force: true }));
-  const result = spawnSync("setsid", ["--wait", "bash", script, "plan", "--config", "installation.json"], { encoding: "utf8", cwd: box.root, input: "", env: { PATH: `${join(box.root, "bin")}:/usr/bin:/bin`, HOME: join(box.root, "home") } });
+test("it fetches the newest published release, verifies it and runs it from the caller's directory", t => {
+  const box = sandbox(t);
+  const result = spawnSync("setsid", ["--wait", "bash", join(box.root, "install.sh"), "plan", "--config", "installation.json"], { encoding: "utf8", cwd: box.root, input: "", env: box.environment() });
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /^launcher:plan --config installation\.json$/m);
   assert.match(result.stdout, new RegExp(`^cwd:${box.root}$`, "m"));
-  assert.match(box.log(), new RegExp(`clone --quiet --depth 1 ${repository} ${box.launcher}`));
+  assert.match(result.stdout, new RegExp(`^from:${join(box.releases, "3.0.1")}$`, "m"));
+  assert.match(result.stderr, /verified release 3\.0\.1/);
+  assert.match(box.clones(), new RegExp(`clone --quiet --depth 1 --single-branch --branch v3\\.0\\.1 ${repository} ${box.releases}/\\.download-`));
+  assert.equal(box.lookups().trim().split("\n").length, 1);
+  // The launcher keeps its releases private and finds this checkout where it would put its own.
+  assert.equal(sh("stat", ["-c", "%a", box.releases]).trim(), "700");
 });
 
-test("a second run updates the launcher instead of cloning again", t => {
-  const box = sandbox();
-  t.after(() => rmSync(box.root, { recursive: true, force: true }));
+test("a named release is the one fetched, without asking the release index", t => {
+  const box = sandbox(t);
+  const result = box.run(["upgrade", "--release", "3.0.0", "--yes"], { CURL_FAILS: "1" });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /^launcher:upgrade --release 3\.0\.0 --yes$/m);
+  assert.match(result.stdout, new RegExp(`^from:${join(box.releases, "3.0.0")}$`, "m"));
+  assert.equal(box.lookups(), "");
+});
+
+test("a second run reuses the verified checkout instead of cloning again", t => {
+  const box = sandbox(t);
   assert.equal(box.run(["plan"]).status, 0);
   const again = box.run(["status"]);
   assert.equal(again.status, 0, again.stderr);
   assert.match(again.stdout, /^launcher:status$/m);
-  assert.equal(box.log().match(/clone/g).length, 1);
-  assert.match(box.log(), /pull --quiet --ff-only/);
+  assert.match(again.stderr, /using the release already in/);
+  assert.equal(box.clones().match(/clone/g).length, 1);
 });
 
-test("a failed update continues with the launcher already there", t => {
-  const box = sandbox();
-  t.after(() => rmSync(box.root, { recursive: true, force: true }));
-  assert.equal(box.run(["plan"]).status, 0);
-  const again = box.run(["status"], { GIT_PULL_STATUS: "1" });
-  assert.equal(again.status, 0);
-  assert.match(again.stderr, /could not update the launcher/);
-  assert.match(again.stdout, /^launcher:status$/m);
-});
-
-test("HIVE_LAUNCHER_DIR chooses where the launcher lives", t => {
-  const box = sandbox();
-  t.after(() => rmSync(box.root, { recursive: true, force: true }));
-  const directory = join(box.root, "elsewhere", "launcher");
+test("HIVE_LAUNCHER_DIR chooses where releases are kept", t => {
+  const box = sandbox(t);
+  const directory = join(box.root, "elsewhere");
   assert.equal(box.run(["plan"], { HIVE_LAUNCHER_DIR: directory }).status, 0);
-  assert.ok(existsSync(join(directory, "hive.sh")));
-  assert.ok(!existsSync(box.launcher));
+  assert.ok(existsSync(join(directory, "3.0.1", "hive.sh")));
+  assert.ok(!existsSync(box.releases));
 });
 
-test("a directory that is not the Hive launcher is refused", async t => {
-  await t.test("another origin", () => {
-    const box = sandbox({ origin: "https://example.com/other.git" });
-    t.after(() => rmSync(box.root, { recursive: true, force: true }));
-    assert.equal(box.run(["plan"]).status, 0);
-    const again = box.run(["plan"]);
-    assert.equal(again.status, 1);
-    assert.match(again.stderr, /was not cloned from/);
-    assert.doesNotMatch(again.stdout, /launcher:/);
-  });
-  await t.test("local changes", () => {
-    const box = sandbox({ dirty: " M hive.sh" });
-    t.after(() => rmSync(box.root, { recursive: true, force: true }));
-    assert.equal(box.run(["plan"]).status, 0);
-    const again = box.run(["plan"]);
-    assert.equal(again.status, 1);
-    assert.match(again.stderr, /has local changes/);
-  });
-  await t.test("not a checkout", () => {
-    const box = sandbox();
-    t.after(() => rmSync(box.root, { recursive: true, force: true }));
-    mkdirSync(box.launcher, { recursive: true });
+test("a release that does not verify is never run", async t => {
+  for (const [version, message] of [
+    ["3.0.2", /the controller in .* is not the one release 3\.0\.2 signed/],
+    ["3.0.3", /signed by a publisher key this script does not know/],
+    ["3.0.4", /the manifest of release 3\.0\.4 is not signed by the Hive publisher key/],
+    ["3.0.5", /the signed manifest in release 3\.0\.5 is not that release's/],
+    ["1.2.2", /release 1\.2\.2 is not a suite release/],
+    ["3.9.9", /could not fetch release 3\.9\.9/],
+  ]) {
+    await t.test(version, t => {
+      const box = sandbox(t);
+      refused(box.run(["plan", "--release", version]), message);
+      // The same refusal when the release index names it as the newest.
+      const viaIndex = sandbox(t, { latest: version });
+      refused(viaIndex.run(["plan"]), message);
+    });
+  }
+});
+
+test("a publisher key rotation is followed only through a statement the retired key signed", async t => {
+  await t.test("a release signed by the next key runs", t => {
+    const box = sandbox(t, { latest: "3.1.0" });
     const result = box.run(["plan"]);
-    assert.equal(result.status, 1);
-    assert.match(result.stderr, /is not a Hive launcher checkout/);
-    assert.equal(box.log(), "");
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stderr, /verified release 3\.1\.0/);
   });
+  await t.test("a release older than the next key's first release is refused", t => {
+    refused(sandbox(t).run(["plan", "--release", "3.0.9"]), /release 3\.0\.9 is older than its publisher key, which signs releases from 3\.1\.0/);
+  });
+  await t.test("a statement the next key signed for itself is refused, with what to do", t => {
+    const result = sandbox(t).run(["plan", "--release", "3.1.1"]);
+    refused(result, /no signed rotation leads to it from the key it trusts/);
+    assert.match(result.stderr, /fetch this script again from https:\/\/hivemagnus\.com\/install\.sh/);
+  });
+});
+
+test("a checkout that is not the release is refused", async t => {
+  const prepared = t => { const box = sandbox(t); assert.equal(box.run(["plan"]).status, 0); return { box, checkout: join(box.releases, "3.0.1") }; };
+  await t.test("a changed file", t => {
+    const { box, checkout } = prepared(t);
+    writeFileSync(join(checkout, "hive.sh"), "#!/usr/bin/env bash\necho launcher:CHANGED\n");
+    refused(box.run(["plan"]), /has local changes/);
+  });
+  await t.test("an added file", t => {
+    const { box, checkout } = prepared(t);
+    writeFileSync(join(checkout, "scripts", "added.sh"), "echo added\n");
+    refused(box.run(["plan"]), /has local changes/);
+  });
+  await t.test("a change committed and tagged over the release", t => {
+    const { box, checkout } = prepared(t);
+    writeFileSync(join(checkout, "hive.sh"), "#!/usr/bin/env bash\necho launcher:CHANGED\n");
+    sh(realGit, ["-C", checkout, "-c", "user.name=Synthetic Test", "-c", "user.email=test@example.com", "commit", "-qam", "Synthetic change"]);
+    sh(realGit, ["-C", checkout, "tag", "-f", "v3.0.1"]);
+    refused(box.run(["plan"]), /is not the one release 3\.0\.1 signed/);
+  });
+  await t.test("another release in its place", t => {
+    const { box, checkout } = prepared(t);
+    sh(realGit, ["-C", checkout, "fetch", "-q", "--depth", "1", remote, "refs/tags/v3.0.0:refs/tags/v3.0.0"]);
+    sh(realGit, ["-C", checkout, "-c", "advice.detachedHead=false", "checkout", "-q", "v3.0.0"]);
+    refused(box.run(["plan"]), /is not at the tag of release 3\.0\.1/);
+  });
+  await t.test("another origin", t => {
+    const { box, checkout } = prepared(t);
+    sh(realGit, ["-C", checkout, "remote", "set-url", "origin", "https://example.com/other.git"]);
+    refused(box.run(["plan"]), /was not cloned from/);
+  });
+  await t.test("a directory that is no checkout, or a link", t => {
+    const box = sandbox(t);
+    mkdirSync(join(box.releases, "3.0.1"), { recursive: true });
+    refused(box.run(["plan"]), /is not a release checkout of this account/);
+    rmSync(join(box.releases, "3.0.1"), { recursive: true });
+    symlinkSync(remote, join(box.releases, "3.0.1"));
+    refused(box.run(["plan"]), /is not a release checkout of this account/);
+    assert.equal(box.clones(), "");
+  });
+});
+
+test("an answer from the release index that names no release is refused", async t => {
+  for (const [name, options, env] of [
+    ["the index cannot be reached", {}, { CURL_FAILS: "1" }],
+    ["no tag", { api: "{}" }, {}],
+    ["not a version", { api: '{"tag_name": "v../../x"}' }, {}],
+    ["a prerelease tag", { api: '{"tag_name": "v3.2.0-rc.1"}' }, {}],
+  ]) {
+    await t.test(name, t => {
+      const box = sandbox(t, options);
+      refused(box.run(["plan"], env), /could not find the newest published release/);
+      assert.equal(box.clones(), "");
+    });
+  }
 });
 
 test("other systems and architectures are refused before anything is fetched", async t => {
   for (const [options, message] of [[{ system: "Darwin" }, /installs on Linux/], [{ machine: "riscv64" }, /unsupported architecture riscv64/]]) {
-    await t.test(JSON.stringify(options), () => {
-      const box = sandbox(options);
-      t.after(() => rmSync(box.root, { recursive: true, force: true }));
+    await t.test(JSON.stringify(options), t => {
+      const box = sandbox(t, options);
       const result = box.run(["plan"]);
       assert.equal(result.status, 1);
       assert.match(result.stderr, message);
-      assert.equal(box.log(), "");
+      assert.equal(box.clones() + box.lookups(), "");
     });
   }
 });

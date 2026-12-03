@@ -72,7 +72,7 @@ export const demos: Record<DemoId, Demo> = {
     kicker: "Suite installer",
     title: "The install, one step at a time",
     intro:
-      `The one-line installer runs these same steps for you: it clones the launcher into <code>~/.local/share/hive/launcher</code> and opens guided setup. Follow them by hand to prepare a host yourself or to see what each one does. Hive's Bash controller installs what a signed release lists and refuses anything it cannot verify. Use the <a href="${HIVE_RELEASE_URL}" target="_blank" rel="noopener noreferrer">latest published suite release</a> or choose an exact version. Choose the core, full or custom profile; inference stays external and Hive only verifies endpoints.`,
+      `The one-line installer runs these steps for you from a release tag: it clones the newest signed release into <code>~/.local/share/hive/releases</code>, verifies it against the publisher key it pins and opens guided setup. Follow them by hand to prepare a host yourself or to see what each one does. Hive's Bash controller installs what a signed release lists and refuses anything it cannot verify. Use the <a href="${HIVE_RELEASE_URL}" target="_blank" rel="noopener noreferrer">latest published suite release</a> or choose an exact version. Choose the core, full or custom profile; inference stays external and Hive only verifies endpoints.`,
     requires: [
       "Ubuntu 22.04 or 24.04, or Debian 12 or 13, on amd64 or arm64, with sudo",
       "2 CPUs, 4 GB of memory and 20 GB of disk for the full profile",
