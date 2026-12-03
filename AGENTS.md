@@ -14,8 +14,10 @@ it does not ship any of them. Each product's own repository is the source of tru
   `main.ts` the markup and behavior and `style.css` the styles. `release.ts` reads the reviewed
   suite release and its pins from `virtual:hm-versions`.
 - `public/install.sh`: the bootstrap script behind the homepage's one-line install,
-  `curl -fsSL https://hivemagnus.com/install.sh | bash`. It only clones the Hive launcher and
-  starts `hive.sh`; `scripts/install-script.test.mjs` tests it with stub commands.
+  `curl -fsSL https://hivemagnus.com/install.sh | bash`. It only clones a Hive release tag,
+  verifies it against the pinned publisher key and starts its `hive.sh`;
+  `scripts/install-script.test.mjs` tests it against a local repository of signed synthetic
+  releases, with stub `git` and `curl`.
 - `data/versions.json`: the one source of version facts, generated from the signed Hive release
   manifests by `scripts/sync-versions.mjs`: every 3.x release with its pinned versions, digests,
   staged Ardent and publication date, the reviewed release (`current`), and hand-written upgrade
@@ -81,12 +83,18 @@ Activate the hooks once per clone with `git config core.hooksPath .githooks` aft
 - Lucent is an optional Ardent extension, not a component of the Hive manifest, so it has no
   version token. Its claims stay tied to its acceptance ledger at the reviewed tag: say what has
   run live and what has fixture coverage only, and that it starts off.
-- `public/install.sh` stays a thin bootstrap: it may clone or update the Hive launcher from
-  `https://github.com/ChefTaco/hive.git`, ask before installing git, and start `hive.sh`. It
-  must not install anything else, run as root on its own, pin or download a release itself, or
-  name another host. Everything it runs from one `main` function called on its last line, so a
-  cut-off download runs nothing. Test a change in a disposable container, never on an operator
-  host, and keep the homepage's "From a clone" command equal to what it does.
+- `public/install.sh` stays a thin bootstrap: it may ask GitHub's release index for the newest
+  published Hive release, clone that release tag (or the one named with `--release X.Y.Z`) from
+  `https://github.com/ChefTaco/hive.git`, ask before installing git, and start that release's
+  `hive.sh`. Before it runs anything from the checkout it must verify it: the publisher key
+  whose SHA-256 it pins (or a key reached from it through rotation statements each signed by the
+  key they retire) signed the release manifest, and the manifest pins exactly the checkout's
+  controller files. It must not install anything else, run as root on its own, take the pinned
+  key or the repository from the environment, hard-code a release version, or name any other
+  host. Everything it runs from one `main` function called on its last line, so a cut-off
+  download runs nothing. When Hive rotates its publisher key, update the pinned fingerprint.
+  Test a change in a disposable container, never on an operator host, and keep the homepage's
+  "From a clone" command equal to Hive's documented manual install.
 - Embermend claims stay tied to its acceptance ledger and compatible signed Hive releases;
   production starts with scoped assessment and disabled mutation policies.
 

@@ -1,20 +1,27 @@
 #!/usr/bin/env bash
-# Hive:Magnus bootstrap: fetch the Hive launcher and open guided setup.
+# Hive:Magnus bootstrap: fetch a signed Hive release, verify it, and open guided setup.
 #
 #   curl -fsSL https://hivemagnus.com/install.sh | bash
 #   curl -fsSL https://hivemagnus.com/install.sh | bash -s -- --release X.Y.Z
 #
-# This script only does what the documented manual install does:
+# What it does, and nothing else:
 #
-#   git clone https://github.com/ChefTaco/hive.git && cd hive && ./hive.sh --release latest
+#   1. finds the release to start from: the one you name with --release X.Y.Z, otherwise the
+#      newest published release;
+#   2. clones that release tag of https://github.com/ChefTaco/hive.git into the directory the Hive
+#      launcher keeps its releases in (~/.local/share/hive/releases/X.Y.Z, or under
+#      HIVE_LAUNCHER_DIR), or reuses the checkout already there;
+#   3. verifies it before running anything from it: the publisher key pinned below (or a key that
+#      key handed over to, by rotation statements each signed by the key it retires) must have
+#      signed the release manifest, and the manifest must pin exactly these controller files;
+#   4. starts that release's hive.sh with your arguments, by default "--release latest".
 #
-# It keeps the launcher in one place (HIVE_LAUNCHER_DIR, by default
-# ~/.local/share/hive/launcher), so running it again continues or repeats setup. The launcher
-# resolves the release, verifies its signed manifest and controller digest, and opens guided
-# setup, which shows its plan and changes nothing until you confirm. Any arguments are passed to
-# hive.sh in place of "--release latest".
+# The launcher then resolves the release, verifies it again and opens guided setup, which shows
+# its plan and changes nothing until you confirm. By hand, the same is a clone of a release tag
+# and ./hive.sh --release latest.
 #
-# The one thing this script may install is git, with apt, and only after asking.
+# The one thing this script may install is git, with apt, and only after asking. It also needs
+# curl, openssl and sha256sum, which it never installs.
 # Source: https://github.com/ChefTaco/HiveMagnus/blob/main/public/install.sh
 set -Eeuo pipefail
 umask 077
@@ -22,12 +29,16 @@ umask 077
 # Everything runs from main, called on the last line, so a download that stops early runs nothing.
 main() {
   local repository=https://github.com/ChefTaco/hive.git
+  local index=https://api.github.com/repos/ChefTaco/hive/releases/latest
   local guide=https://hivemagnus.com/guides/hive.md
-  local directory terminal=false origin status answer architecture
+  # SHA-256 of the Hive publisher's public key (DER). Releases are signed with it offline.
+  local publisher=c0d0665a70969f37c8f1cffbdcf8e54df13626f8dbd4b5759a7c44843d86d1b2
+  local base directory version='' previous='' argument terminal=false answer architecture tool tag staging='' work=''
   local -a sudo=()
 
   say() { printf 'Hive: %s\n' "$*" >&2; }
   die() { say "$*"; exit 1; }
+  trap 'if [[ -n "${staging:-}" ]]; then rm -rf -- "$staging"; fi; if [[ -n "${work:-}" ]]; then rm -rf -- "$work"; fi' EXIT
 
   [[ "$(uname -s)" == Linux ]] || die "the suite installs on Linux (Ubuntu 22.04 or 24.04, Debian 12 or 13). See $guide"
   architecture=$(uname -m)
@@ -36,7 +47,7 @@ main() {
     *) die "unsupported architecture $architecture: releases are published for amd64 and arm64 only";;
   esac
   [[ -n "${HOME:-}" || -n "${HIVE_LAUNCHER_DIR:-}" || -n "${XDG_DATA_HOME:-}" ]] || die 'set HOME or HIVE_LAUNCHER_DIR'
-  directory=${HIVE_LAUNCHER_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/hive/launcher}
+  base=${HIVE_LAUNCHER_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/hive/releases}
 
   # Piped from curl, standard input is the script, so questions are asked on the terminal itself.
   if [[ -t 0 ]]; then terminal=true
@@ -46,15 +57,20 @@ main() {
   if [[ $terminal == false && "$*" == '--release latest' ]]; then
     die "guided setup asks questions and needs a terminal. Run this from an interactive shell, or see $guide for an unattended install"
   fi
+  # An exact --release is the release to start from; anything else starts from the newest one.
+  for argument in "$@"; do
+    if [[ "$previous" == --release && "$argument" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then version=$argument; fi
+    previous=$argument
+  done
 
   if ! command -v git >/dev/null 2>&1; then
-    command -v apt-get >/dev/null 2>&1 || die 'git is required to fetch the launcher. Install git, then run this again'
-    [[ $terminal == true ]] || die 'git is required to fetch the launcher. Install it with: sudo apt-get install -y git'
+    command -v apt-get >/dev/null 2>&1 || die 'git is required to fetch the release. Install git, then run this again'
+    [[ $terminal == true ]] || die 'git is required to fetch the release. Install it with: sudo apt-get install -y git'
     if [[ "$(id -u)" != 0 ]]; then
-      command -v sudo >/dev/null 2>&1 || die 'git is required to fetch the launcher. As root, run: apt-get install -y git'
+      command -v sudo >/dev/null 2>&1 || die 'git is required to fetch the release. As root, run: apt-get install -y git'
       sudo=(sudo)
     fi
-    printf 'Hive: git is needed to fetch the launcher. Install it now with "%sapt-get install -y git"? [Y/n] ' "${sudo[*]:+sudo }" >&2
+    printf 'Hive: git is needed to fetch the release. Install it now with "%sapt-get install -y git"? [Y/n] ' "${sudo[*]:+sudo }" >&2
     read -r answer || answer=n
     case "$answer" in
       ''|[Yy]|[Yy][Ee][Ss]) ;;
@@ -63,26 +79,108 @@ main() {
     "${sudo[@]}" apt-get update >&2 || die 'apt-get update failed'
     "${sudo[@]}" apt-get install -y --no-install-recommends git ca-certificates >&2 || die 'could not install git'
   fi
+  for tool in openssl sha256sum sed grep sort; do
+    command -v "$tool" >/dev/null 2>&1 || die "$tool is required to verify the release. Install it, then run this again"
+  done
 
-  if [[ -e "$directory" || -L "$directory" ]]; then
-    [[ -d "$directory" && ! -L "$directory" && -d "$directory/.git" && -f "$directory/hive.sh" ]] ||
-      die "$directory exists and is not a Hive launcher checkout. Move it away, or set HIVE_LAUNCHER_DIR to another path"
-    origin=$(git -C "$directory" remote get-url origin 2>/dev/null) || origin=''
-    [[ "$origin" == "$repository" ]] || die "$directory was not cloned from $repository. Move it away, or set HIVE_LAUNCHER_DIR"
-    status=$(git -C "$directory" status --porcelain 2>/dev/null) || die "cannot read the state of $directory"
-    [[ -z "$status" ]] || die "$directory has local changes. Restore it, or set HIVE_LAUNCHER_DIR to another path"
-    say "updating the launcher in $directory"
-    git -c core.hooksPath=/dev/null -C "$directory" pull --quiet --ff-only >&2 ||
-      say 'could not update the launcher; continuing with the copy already here'
-  else
-    say "fetching the launcher into $directory"
-    mkdir -p -- "$(dirname -- "$directory")" || die "could not create $(dirname -- "$directory")"
-    git -c core.hooksPath=/dev/null clone --quiet --depth 1 "$repository" "$directory" >&2 ||
-      die "could not clone $repository"
+  if [[ -z "$version" ]]; then
+    command -v curl >/dev/null 2>&1 || die 'curl is required to find the newest release. Install curl, or name a release: --release X.Y.Z'
+    tag=$(curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 60 "$index" |
+      grep -o '"tag_name"[[:space:]]*:[[:space:]]*"v[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*"') || tag=''
+    tag=${tag%%$'\n'*}; version=${tag##*\"v}; version=${version%\"}
+    [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die 'could not find the newest published release. Try again, or name a release: --release X.Y.Z'
   fi
-  [[ -f "$directory/hive.sh" && ! -L "$directory/hive.sh" ]] || die "the launcher in $directory has no hive.sh"
+  [[ ${version%%.*} -ge 2 ]] || die "release $version is not a suite release; name a release from 2.0.0 on"
+  directory=$base/$version
 
-  say "starting $directory/hive.sh $*"
+  mkdir -p -- "$base" || die "could not create $base"
+  [[ -d "$base" && ! -L "$base" && -O "$base" ]] || die "$base must be a directory of this account, not a symbolic link"
+  # The launcher's own release directory is private; a directory you chose keeps its mode.
+  if [[ -z "${HIVE_LAUNCHER_DIR:-}" ]]; then chmod 700 -- "$base" || die "could not protect $base"; fi
+  if [[ ! -e "$directory" && ! -L "$directory" ]]; then
+    say "fetching release $version into $directory"
+    staging=$(mktemp -d "$base/.download-XXXXXX") || die "could not write to $base"
+    git -c core.hooksPath=/dev/null -c advice.detachedHead=false clone --quiet --depth 1 --single-branch --branch "v$version" "$repository" "$staging" >&2 ||
+      die "could not fetch release $version from $repository"
+    mv -T -- "$staging" "$directory" || die "could not keep the release in $directory"
+    staging=''
+  else
+    say "using the release already in $directory"
+  fi
+
+  # Nothing below is trusted until every check has passed; nothing from the checkout runs before.
+  local refusal="Nothing from it was run. Move $directory away and run this again, or see $guide"
+  local file head commit status current target found statement first next digest expected body definition
+  local -a files=()
+  [[ -d "$directory" && ! -L "$directory" && -O "$directory" && -d "$directory/.git" && ! -L "$directory/.git" ]] || die "$directory is not a release checkout of this account. $refusal"
+  [[ "$(git -C "$directory" remote get-url origin 2>/dev/null)" == "$repository" ]] || die "$directory was not cloned from $repository. $refusal"
+  head=$(git -C "$directory" rev-parse HEAD 2>/dev/null) && commit=$(git -C "$directory" rev-parse "refs/tags/v$version^{commit}" 2>/dev/null) && [[ "$head" == "$commit" ]] ||
+    die "$directory is not at the tag of release $version. $refusal"
+  status=$(git -c core.hooksPath=/dev/null -C "$directory" status --porcelain --untracked-files=all 2>/dev/null) || die "cannot read the state of $directory. $refusal"
+  [[ -z "$status" ]] || die "$directory has local changes. $refusal"
+  for file in hive.sh scripts/suite/controller.sh "releases/$version.json" "releases/$version.json.sig" trust/publisher.pub; do
+    [[ -f "$directory/$file" && ! -L "$directory/$file" ]] || die "release $version has no regular $file. $refusal"
+  done
+
+  # The key that signed this release: the pinned one, or one it handed over to. Each rotation
+  # statement names the key it retires and the next one, and must be signed by the key it retires,
+  # so a chain that starts at the pinned key cannot be made by anyone else.
+  fingerprint() { # PEM_FILE: SHA-256 of the DER public key; fails for anything that is not one
+    local value
+    value=$(openssl pkey -pubin -in "$1" -outform DER 2>/dev/null | sha256sum | cut -d ' ' -f1) || return 1
+    [[ "$value" =~ ^[a-f0-9]{64}$ && "$value" != e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 ]] || return 1
+    printf '%s\n' "$value"
+  }
+  signed() { openssl pkeyutl -verify -pubin -inkey "$1" -rawin -in "$2" -sigfile "$2.sig" >/dev/null 2>&1; }
+  key_of() { # STATEMENT FIELD OUTPUT: one PEM public key from a rotation statement
+    local text
+    text=$(sed -n 's/^[[:space:]]*"'"$2"'"[[:space:]]*:[[:space:]]*"\(-----BEGIN PUBLIC KEY-----\\n[A-Za-z0-9+\/=\\n]*-----END PUBLIC KEY-----\\n\)",\{0,1\}[[:space:]]*$/\1/p' "$1")
+    [[ -n "$text" && "$text" != *$'\n'* ]] || return 1
+    printf '%b' "$text" > "$3"
+  }
+  work=$(mktemp -d) || die 'could not create a temporary directory'
+  target=$(fingerprint "$directory/trust/publisher.pub") || die "release $version has no readable publisher key. $refusal"
+  current=$publisher first=''
+  local steps=0
+  while [[ "$current" != "$target" ]]; do
+    ((steps++ < 16)) || die "the publisher key history of release $version does not end. $refusal"
+    found=false
+    for statement in "$directory"/trust/rotations/*.json; do
+      [[ -f "$statement" && ! -L "$statement" && -f "$statement.sig" && ! -L "$statement.sig" ]] || continue
+      key_of "$statement" retiredKey "$work/retired.pub" && [[ "$(fingerprint "$work/retired.pub")" == "$current" ]] || continue
+      signed "$work/retired.pub" "$statement" && key_of "$statement" nextKey "$work/next.pub" || continue
+      first=$(sed -n 's/^[[:space:]]*"firstRelease"[[:space:]]*:[[:space:]]*"\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)",\{0,1\}[[:space:]]*$/\1/p' "$statement")
+      [[ "$first" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] && next=$(fingerprint "$work/next.pub") || continue
+      current=$next found=true
+      break
+    done
+    [[ $found == true ]] || die "release $version is signed by a publisher key this script does not know (SHA-256 $target), and no signed rotation leads to it from the key it trusts. If Hive rotated its key, fetch this script again from https://hivemagnus.com/install.sh. $refusal"
+  done
+  # A key signs only releases from the one its rotation names: an older release keeps its own key.
+  if [[ -n "$first" && "$first" != "$version" && "$(printf '%s\n%s\n' "$version" "$first" | sort -V | head -n 1)" == "$version" ]]; then
+    die "release $version is older than its publisher key, which signs releases from $first. $refusal"
+  fi
+  signed "$directory/trust/publisher.pub" "$directory/releases/$version.json" || die "the manifest of release $version is not signed by the Hive publisher key. $refusal"
+  grep -Eq '^  "version": "'"$version"'",?$' "$directory/releases/$version.json" || die "the signed manifest in release $version is not that release's. $refusal"
+
+  # The signed manifest pins the controller: the files controller.sh lists, read as text, never run.
+  expected=$(grep -o '"controllerSHA256"[[:space:]]*:[[:space:]]*"[a-f0-9]\{64\}"' "$directory/releases/$version.json") || expected=''
+  [[ -n "$expected" && "$expected" != *$'\n'* ]] || die "the manifest of release $version pins no controller. $refusal"
+  expected=${expected%\"}; expected=${expected##*\"}
+  definition=$(sed -n '/^hive_runtime_files() {$/,/^}$/p' "$directory/scripts/suite/controller.sh")
+  [[ "$definition" == "hive_runtime_files() {"$'\n'"  printf '%s\\n' "* && "$definition" == *$'\n}' ]] || die "release $version lists its controller files in a form this script cannot read. $refusal"
+  body=${definition#"hive_runtime_files() {"$'\n'"  printf '%s\\n' "}
+  body=${body%$'\n}'}; body=${body//$'\\\n'/ }; body=${body//$'\n'/ }
+  read -r -a files <<< "$body"
+  [[ " ${files[*]} " == *' hive.sh '* && " ${files[*]} " == *' scripts/suite/controller.sh '* ]] || die "release $version does not list its own controller. $refusal"
+  for file in "${files[@]}"; do
+    [[ "$file" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]*$ && "/$file/" != *'/../'* && -f "$directory/$file" && ! -L "$directory/$file" ]] || die "release $version lists an unsafe controller file. $refusal"
+  done
+  digest=$( (cd -- "$directory" && for file in "${files[@]}"; do sha256sum --zero -- "$file" || exit 1; done) | sha256sum | cut -d ' ' -f1) || digest=''
+  [[ "$digest" == "$expected" ]] || die "the controller in $directory is not the one release $version signed. $refusal"
+  rm -rf -- "$work"; work=''
+
+  say "verified release $version; starting $directory/hive.sh $*"
   # The working directory stays yours: hive.sh resolves relative paths, such as --config, from it.
   exec bash "$directory/hive.sh" "$@"
 }

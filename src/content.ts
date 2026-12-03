@@ -288,12 +288,12 @@ export const installScriptUrl = "https://hivemagnus.com/install.sh";
 export const installCommand = `curl -fsSL ${installScriptUrl} | bash`;
 export type InstallWay = { id: string; label: string; code: string; note: string };
 export const installWays: [InstallWay, ...InstallWay[]] = [
-  { id: "one-line", label: "One line", code: installCommand, note: "Fetches the launcher and opens guided setup. It asks before it installs anything." },
-  { id: "inspect", label: "Read it first", code: `curl -fsSL ${installScriptUrl} -o install.sh\nless install.sh\nbash install.sh`, note: "The script is about a hundred lines of Bash. Read it, then run the copy you read." },
-  { id: "clone", label: "From a clone", code: "git clone https://github.com/ChefTaco/hive.git && cd hive && ./hive.sh --release latest", note: "What the script does for you, by hand. Replace <code>latest</code> with an exact version to choose it." },
+  { id: "one-line", label: "One line", code: installCommand, note: "Fetches the newest signed release, verifies it and opens guided setup. It asks before it installs anything." },
+  { id: "inspect", label: "Read it first", code: `curl -fsSL ${installScriptUrl} -o install.sh\nless install.sh\nbash install.sh`, note: "The script is about two hundred lines of Bash. Read it, then run the copy you read." },
+  { id: "clone", label: "From a clone", code: "git clone https://github.com/ChefTaco/hive.git && cd hive && ./hive.sh --release latest", note: "The manual install. The script starts from a release tag instead and checks its signature against the publisher key it pins before it runs anything. Replace <code>latest</code> with an exact version to choose it." },
 ];
 export const installSteps: { title: string; text: string }[] = [
-  { title: "Fetches the launcher", text: "Clones <code>github.com/ChefTaco/hive</code> into <code>~/.local/share/hive/launcher</code>. If git is missing, it asks before installing it with apt." },
+  { title: "Fetches a signed release", text: "Clones the newest release tag of <code>github.com/ChefTaco/hive</code> into <code>~/.local/share/hive/releases</code> and runs nothing from it until the publisher key pinned in the script has signed its manifest and the manifest pins exactly its controller. If git is missing, it asks before installing it with apt." },
   { title: "Prepares the host, with consent", text: "Guided setup lists what the host still needs, such as Docker Engine and Compose, and applies it with sudo only when you agree." },
   { title: "Verifies the release", text: "Resolves the latest published release, then checks its signed manifest and the controller's digest before running it." },
   { title: "Shows a plan, then installs", text: "Asks for a name, an HTTPS address and a profile. Choose <code>full</code>, review the plan and confirm. Nothing is installed before that." },
