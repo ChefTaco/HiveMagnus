@@ -2,7 +2,7 @@
 
 > An optional Ardent extension for studying how an agent selects evidence, testing its predictions, and carrying a scoped belief into a later task. It starts off, and a strategy the agent writes for itself passes a safety screen or waits for an operator.
 
-[Agent index](https://hivemagnus.com/llms.txt) · [Repository](https://github.com/ChefTaco/Lucent) · [README at 0.3.0](https://github.com/ChefTaco/Lucent/blob/v0.3.0/README.md) · [Acceptance ledger](https://github.com/ChefTaco/Lucent/blob/v0.3.0/ACCEPTANCE.md) · [Changelog](https://github.com/ChefTaco/Lucent/blob/v0.3.0/CHANGELOG.md)
+[Agent index](https://hivemagnus.com/llms.txt) · [Repository](https://github.com/ChefTaco/Lucent) · [README at 0.3.2](https://github.com/ChefTaco/Lucent/blob/v0.3.2/README.md) · [Acceptance ledger](https://github.com/ChefTaco/Lucent/blob/v0.3.2/ACCEPTANCE.md) · [Changelog](https://github.com/ChefTaco/Lucent/blob/v0.3.2/CHANGELOG.md)
 
 ## Responsibility
 
@@ -14,7 +14,7 @@ Lucent is young. Its acceptance ledger separates what has run live from what has
 
 Lucent is not a component of the Hive manifest and has no container. [Magnus](https://hivemagnus.com/guides/magnus.md#lucent-for-ardent-agents) installs it on a fleet host as part of an Ardent agent:
 
-- Hive {{hm.suite}} pins Magnus {{hm.version:magnus}}, whose host agent stages Ardent {{hm.version:ardent}} and offers the reviewed Lucent 0.3.0. Installing staged Ardent 3.8.4 replaces a stopped profile’s reviewed Lucent 0.2.2 in place.
+- Hive {{hm.suite}} pins Magnus {{hm.version:magnus}}, whose host agent stages Ardent {{hm.version:ardent}} and includes reviewed Lucent 0.3.1. Installing the staged Ardent can replace an earlier reviewed Lucent archive. To deploy Lucent 0.3.2 through Magnus, first review its package for the target Ardent core and install a signed extension list that admits it.
 - In [HiveXUI](https://hivemagnus.com/guides/hivexui.md#lucent-and-the-cognitive-lab) {{hm.version:hivexui}}, **Enable Lucent** is on the Model step of Magnus's New Agent, in the Magnus section and behind **New agent** in Studio. It is offered on a node that reports the reviewed package. Magnus checks the package's version, npm archive integrity and package-tree digest in the preflight and in the install, and the node keeps the reviewed package across profile restarts.
 - The operator's view is the Cognitive Lab, a Studio area beside Team, Room and Agents, served by [Ardent Project Studio](https://hivemagnus.com/guides/ardent-studio.md) {{hm.version:ardentstudio}} through Magnus's allow-listed Lucent relay. The relay needs a node agent that reports Studio level 7, which the Magnus 4.2.0 host agent and later do. The Lab's changes (mode, policy rollback, review decisions) run as a linked Magnus administrator.
 - A stopped profile with Lucent 0.2 counts as idle, so that native backups and upgrades can run, only from Ardent 3.8.3.
@@ -28,7 +28,7 @@ Lucent is not a component of the Hive manifest and has no container. [Magnus](ht
 
 ## Add it to an Ardent profile
 
-In the suite, use **Enable Lucent** in New Agent. On a standalone Ardent profile, install the package where the profile resolves its packages, with the same Ardent SDK instance as its runtime, then append it to the profile's plugins and restart the profile gateway. Keep any plugins already listed.
+The current standalone npm release is 0.3.2. In the suite, use **Enable Lucent** in New Agent with the reviewed package available on that node. On a standalone Ardent profile, install the package where the profile resolves its packages, with the same Ardent SDK instance as its runtime, then append it to the profile's plugins and restart the profile gateway. Keep any plugins already listed.
 
 ```yaml
 plugins:
@@ -38,7 +38,7 @@ plugins:
 To build and check the package from source, use the Node.js version in the repository's `.nvmrc`:
 
 ```bash
-git clone --branch v0.3.0 https://github.com/ChefTaco/Lucent.git
+git clone --branch v0.3.2 https://github.com/ChefTaco/Lucent.git
 cd Lucent
 npm ci
 npm test
@@ -103,7 +103,7 @@ Everything here is off until the profile's `plugins_config.lucent` enables it, a
 - **Scheduled reflection**: one plugin-scheduled job that reads new discrepancies and asks the agent's model for one falsifiable hypothesis. In observe mode it stops at the proposal.
 - **Attention fidelity**: compares the sources the agent says influenced an answer with a bounded replay that withholds them, using [Emberfold](https://hivemagnus.com/guides/emberfold.md#context-dispositions-and-the-attention-manifest)'s record of what was fitted. It measures context selection, not neural attention.
 
-Sampling rates, daily budgets and thresholds are in the README's [settings](https://github.com/ChefTaco/Lucent/blob/v0.3.0/README.md#discovery-from-ordinary-work) section; a sampling rate of 0, the default, keeps monitoring off.
+Sampling rates, daily budgets and thresholds are in the README's [settings](https://github.com/ChefTaco/Lucent/blob/v0.3.2/README.md#discovery-from-ordinary-work) section; a sampling rate of 0, the default, keeps monitoring off.
 
 ## Study concurrency and safety screening
 
@@ -111,7 +111,7 @@ Lucent 0.3.0 can run up to four study or calibration batches concurrently. The d
 
 ## Limits
 
-The [acceptance ledger](https://github.com/ChefTaco/Lucent/blob/v0.3.0/ACCEPTANCE.md) at 0.3.0 records, among others:
+The [acceptance ledger](https://github.com/ChefTaco/Lucent/blob/v0.3.2/ACCEPTANCE.md) at 0.3.2 records, among others:
 
 - Modes, journaling of forecasts before answers, the study's records after a restart, HiveMem projection and the HiveXUI study flow have live and fixture coverage.
 - The safety screen, ordinary-task monitoring, regulation, scheduled reflection and attention fidelity have fixture coverage only: the ledger says no live authored strategy has been screened, no live ordinary task has been sampled and no live reflection has run.
@@ -122,10 +122,10 @@ Treat Lucent as a way to gather evidence about an agent, starting in `observe`, 
 
 ## Full instructions
 
-Follow the [README](https://github.com/ChefTaco/Lucent/blob/v0.3.0/README.md) for the study design, every setting and the integration points for embedding hosts (`@hivemagnus/lucent/core`, `/study`, `/comparison`, `/style`, `/journal`, `/monitor` and `/corpus`). For the suite side, see the [Magnus](https://hivemagnus.com/guides/magnus.md#lucent-for-ardent-agents), [HiveXUI](https://hivemagnus.com/guides/hivexui.md#lucent-and-the-cognitive-lab), [Ardent](https://hivemagnus.com/guides/ardent.md) and [Ardent Project Studio](https://hivemagnus.com/guides/ardent-studio.md) guides.
+Follow the [README](https://github.com/ChefTaco/Lucent/blob/v0.3.2/README.md) for the study design, every setting and the integration points for embedding hosts (`@hivemagnus/lucent/core`, `/study`, `/comparison`, `/style`, `/journal`, `/monitor` and `/corpus`). For the suite side, see the [Magnus](https://hivemagnus.com/guides/magnus.md#lucent-for-ardent-agents), [HiveXUI](https://hivemagnus.com/guides/hivexui.md#lucent-and-the-cognitive-lab), [Ardent](https://hivemagnus.com/guides/ardent.md) and [Ardent Project Studio](https://hivemagnus.com/guides/ardent-studio.md) guides.
 
 ## Source review
 
-Release update, 2026-12-01: [Hive 3.21.0](https://github.com/ChefTaco/hive/releases/tag/v3.21.0) pins Magnus 4.3.0, which offers [Lucent 0.3.0](https://github.com/ChefTaco/Lucent/releases/tag/v0.3.0), commit `c39c59a35caef1b92fa0cb419dc5581b9b985523`. The tagged README, acceptance ledger, changelog and package manifest were reviewed. This documentation review ran no installation or study commands.
+Release update, 2026-12-04: [Hive 3.25.0](https://github.com/ChefTaco/hive/releases/tag/v3.25.0). Lucent 0.3.2 parses plain and Markdown-wrapped model JSON without a backtracking suffix expression. Hive 3.25.0 ships Magnus with reviewed Lucent 0.3.1 for Ardent 3.10.1. [Tagged release notes](https://github.com/ChefTaco/Lucent/blob/v0.3.2/CHANGELOG.md).
 
 Earlier releases are covered in the [Lucent release records](https://github.com/ChefTaco/HiveMagnus/blob/main/docs/release-records/lucent.md). What each Lucent release changed is in its [changelog](https://github.com/ChefTaco/Lucent/blob/main/CHANGELOG.md).

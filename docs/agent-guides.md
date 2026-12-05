@@ -494,3 +494,7 @@ Verified the manifest series through 3.21.3 and reviewed the tagged sources for 
 ### Signed suite 3.22.0, 2026-12-02
 
 Verified the signed suite manifest, published runtime, Studio contract and console image. The released starter produced two distinct, rubric-passing briefs after a rule edit. Updated install references and the Studio schema 17 rollback instructions.
+
+### Hive 3.25.0 and Lucent 0.3.2, 2026-12-04
+
+Reviewed [signed Hive 3.25.0](https://github.com/ChefTaco/hive/releases/tag/v3.25.0) and its [upgrade notes](https://github.com/ChefTaco/hive/blob/v3.25.0/UPGRADING.md#suite-3250-scale-fixes-for-hive-products), including the 3.23.0 key-store migration and the 3.25.0 paging indexes. Regenerated the compatibility data from 78 verified manifests and refreshed the guides against the owning product changelogs at the new pins. The Lucent guide distinguishes the standalone 0.3.2 parser fix from the 0.3.1 package reviewed by the Magnus 4.5.2 node agent. Installation examples were reviewed against the tagged documentation.

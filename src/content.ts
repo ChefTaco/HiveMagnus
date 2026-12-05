@@ -382,7 +382,7 @@ export const areas: Record<ProjectId, Area> = {
     title: "Measure it before you trust it.",
     copy: "Lucent treats an agent's reasoning as something to test. A study commits forecasts before the answers, compares a candidate strategy with a baseline on held-out packets, and promotes it only if it wins without regressions.",
     points: ["Starts off; four modes, raised one step at a time", "Agent-written strategies pass a safety screen or wait for an operator", "Evidence is append-only, in the profile's own journal"],
-    extra: '<p>Lucent 0.3 is young. Its <a href="https://github.com/ChefTaco/Lucent/blob/v0.3.0/ACCEPTANCE.md">acceptance ledger</a> separates what has run live from what has fixture coverage only, and much of the monitoring of ordinary tasks is in the second group. The figure is a drawing of the four modes, not a screen capture.</p>',
+    extra: '<p>Lucent 0.3 is young. Its <a href="https://github.com/ChefTaco/Lucent/blob/v0.3.2/ACCEPTANCE.md">acceptance ledger</a> separates what has run live from what has fixture coverage only, and much of the monitoring of ordinary tasks is in the second group. The figure is a drawing of the four modes, not a screen capture.</p>',
   },
   ardentstudio: {
     captures: [],

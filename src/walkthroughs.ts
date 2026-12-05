@@ -49,7 +49,7 @@ export const demos: Record<DemoId, Demo> = {
         title: "Read the evidence",
         text: "In the Cognitive Lab, refresh the evidence to inspect predictions, answers, source references, model identity and usage, or page through the same immutable events from the CLI with the study's task ID.",
         code: "ardent --profile lab lucent evidence TASK_ID",
-        note: 'A candidate strategy is promoted only if it beats both comparators on held-out packets with no added regression losses. <a href="https://github.com/ChefTaco/Lucent/blob/v0.3.0/ACCEPTANCE.md" target="_blank" rel="noopener noreferrer">The acceptance ledger</a> lists what has run live and what has fixture coverage only.',
+        note: 'A candidate strategy is promoted only if it beats both comparators on held-out packets with no added regression losses. <a href="https://github.com/ChefTaco/Lucent/blob/v0.3.2/ACCEPTANCE.md" target="_blank" rel="noopener noreferrer">The acceptance ledger</a> lists what has run live and what has fixture coverage only.',
       },
     ],
     guide: "/guides/lucent.md",
