@@ -28,7 +28,7 @@ Lucent is not a component of the Hive manifest and has no container. [Magnus](ht
 
 ## Add it to an Ardent profile
 
-The current standalone npm release is 0.3.2. In the suite, use **Enable Lucent** in New Agent with the reviewed package available on that node. On a standalone Ardent profile, install the package where the profile resolves its packages, with the same Ardent SDK instance as its runtime, then append it to the profile's plugins and restart the profile gateway. Keep any plugins already listed.
+For the 0.3.2 parser fix, see the tagged changelog above. In the suite, use **Enable Lucent** in New Agent with the reviewed package available on that node. On a standalone Ardent profile, install the package where the profile resolves its packages, with the same Ardent SDK instance as its runtime, then append it to the profile's plugins and restart the profile gateway. Keep any plugins already listed.
 
 ```yaml
 plugins:
