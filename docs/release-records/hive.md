@@ -127,3 +127,12 @@ Release update, 2026-12-01: [Hive 3.20.2](https://github.com/ChefTaco/hive/relea
 Release update, 2026-12-01: [Hive 3.21.0](https://github.com/ChefTaco/hive/releases/tag/v3.21.0), tag `v3.21.0`, commit `b214af14a24f3d619c56d5def8086609973950e5`, was checked against its signed manifest, [upgrade guide](https://github.com/ChefTaco/hive/blob/v3.21.0/UPGRADING.md), [quickstart](https://github.com/ChefTaco/hive/blob/v3.21.0/deployment/QUICKSTART.md) and [changelog](https://github.com/ChefTaco/hive/blob/v3.21.0/CHANGELOG.md). This documentation review ran no installation commands.
 
 Release update, 2026-12-02: Hive 3.21.3 pins Magnus 4.3.3 and rebuilds the product and datastore images. Ardent stays at 3.8.4. Run the host-agent post-upgrade step. This upgrade requires no data migration from 3.21.0. [Tagged changelog](https://github.com/ChefTaco/Hive/blob/v3.21.3/CHANGELOG.md)
+
+Release update, 2026-12-02: [Hive 3.22.0](https://github.com/ChefTaco/hive/releases/tag/v3.22.0). The release pins Magnus 4.4.0 with Ardent 3.9.0, optional Studio 0.12.0 and HiveXUI 0.21.0. Installations with Studio need migration approval and the pre-upgrade backup to roll back. [Tagged release notes](https://github.com/ChefTaco/hive/blob/v3.22.0/UPGRADING.md#suite-3220-reviewed-agent-workflows-and-studio-schema-17)
+
+### What recent releases changed
+
+- **3.22.0** The release pins Magnus 4.4.0 with Ardent 3.9.0, optional Studio 0.12.0 and HiveXUI 0.21.0. Installations with Studio need migration approval and the pre-upgrade backup to roll back.
+- **3.21.3** updates Magnus to 4.3.3 and rebuilds the product and datastore images. It includes the fixes from 3.21.2, which was tagged but never published.
+- **3.21.1** refreshes the agent-dependency report during setup and doctor checks.
+- **3.21.0** pins Magnus 4.3.0, which stages Ardent 3.8.4 and reviews Lucent 0.3.0. HiveXUI 0.20.0 follows active Cognitive Lab runs and offers **Restart profile** after settings changes. Oathweave 2.9.1, Emberpath 2.13.1, Embermend 0.7.1, Cindertrace 0.12.1 and ingress 2.0.8 are security rebuilds. The release also fixes guided setup and restores the `hive` command after an upgrade from 3.20.2. No product migrates data. See [Upgrade](https://hivemagnus.com/guides/hive.md#upgrade) and [Suite 3.21.0](https://github.com/ChefTaco/hive/blob/v3.22.0/UPGRADING.md#suite-3210-lucent-030-and-guided-setup-fixes).
